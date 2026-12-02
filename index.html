@@ -124,6 +124,13 @@ section.alt .kart{background:var(--yuzey2)}
 .ozet div{background:var(--yuzey2);border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;font-weight:700}
 .ozet div small{display:block;color:var(--solgun);font-weight:500;font-size:13.5px;margin-top:2px}
 
+.araclar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media (max-width:760px){.araclar{grid-template-columns:1fr}}
+.arac{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:6px}
+.arac h3{margin:0;font-size:19px}
+.arac p{margin:0 0 10px;color:var(--solgun);font-size:15px}
+.arac-dg{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.indir-not{color:var(--solgun);font-size:14px;margin:14px 0 0}
 footer{border-top:1px solid var(--cizgi);padding:30px 0 40px;color:var(--solgun);font-size:14px}
 footer .kap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
 footer .rk{margin-left:auto;font-weight:800;color:var(--metin);letter-spacing:.5px}
@@ -133,7 +140,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin);letter-spacing:.5
 
 <header class="ust">
   <div class="kap">
-    <a class="marka" href="https://rkckglu.github.io/SamCameraGps"><img src="icon.png" alt="" width="34" height="34">SAM Camera GPS</a>
+    <a class="marka" href="https://rkckglu.github.io/SamCameraGps/"><img src="icon.png" alt="" width="34" height="34">SAM Camera GPS</a>
     <nav class="menu" aria-label="Menü">
       <a href="#ozellikler"><span lang="tr">Özellikler</span><span lang="en">Features</span></a>
       <a href="#nasil"><span lang="tr">Nasıl çalışır</span><span lang="en">How it works</span></a>
@@ -226,8 +233,8 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin);letter-spacing:.5
         <p lang="en">Separate sub-folders in the same folder; the earlier photo is shown as a ghost so you can match the angle.</p></div>
       <div class="kart"><div class="ik">⌗</div>
         <h3 lang="tr">Barkod / QR</h3><h3 lang="en">Barcode / QR</h3>
-        <p lang="tr">Seri numarasını okut, tek dokunuşla nota ekle. Okuma telefonun içinde yapılır.</p>
-        <p lang="en">Scan a serial number and add it to a note with one tap. Scanning happens on the phone.</p></div>
+        <p lang="tr">Seri numarasını okut; tek dokunuşla nota ya da envantere ekle. Sahada kayıtlarda olmayan bir seri görürsen belgeleyip envantere işlersin. Okuma telefonun içinde yapılır.</p>
+        <p lang="en">Scan a serial number and add it to a note or the inventory with one tap. Found a serial on site that isn't in the records? Document it and add it to the inventory. Scanning happens on the phone.</p></div>
       <div class="kart"><div class="ik">⇄</div>
         <h3 lang="tr">Paylaşım ve yedek</h3><h3 lang="en">Sharing &amp; backup</h3>
         <p lang="tr">Çekim listeleri bir dosyayla ekibe gider; BCO raporu her iş için ayrı PDF, istersen fotoğraflı ZIP. Ayarlar ve listeler yedeklenip geri yüklenir.</p>
@@ -240,6 +247,14 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin);letter-spacing:.5
         <h3 lang="tr">Görevler ve ödüller</h3><h3 lang="en">Tasks &amp; rewards</h3>
         <p lang="tr">Yönetici görevleri hazırlayıp dosyayla gönderir: “Bu hafta 3 iş”, “5 bulgu düzelt”, “0 puanlı iş”. Tamamlayınca ödül ve “Yöneticiye gönder”. Gizli görevler sürpriz.</p>
         <p lang="en">A manager prepares tasks and sends them as a file: “3 jobs this week”, “Fix 5 findings”, “Job with 0 points”. Complete one to earn the reward and “Send to manager”. Hidden tasks are a surprise.</p></div>
+      <div class="kart"><div class="ik">▦</div>
+        <h3 lang="tr">Envanter ve seri takibi</h3><h3 lang="en">Inventory &amp; serial tracking</h3>
+        <p lang="tr">Takılan, sökülen ve değiştirilen malzemenin seri numarasını okut; her seriye kendi fotoğrafları. Aynı seri iki kez okutulursa uyarır. Kabloda çeşit (kesit), baş ve son metre; kullanılan otomatik, son metre iş sonunda girilebilir.</p>
+        <p lang="en">Scan the serial of installed, removed and replaced parts; each serial gets its own photos. Warns if the same serial is scanned twice. For cable: type (cross-section), start and end metre; used length is calculated, the end metre can be entered when the job ends.</p></div>
+      <div class="kart"><div class="ik">⟳</div>
+        <h3 lang="tr">Tekrarlanan maddeler</h3><h3 lang="en">Repeating items</h3>
+        <p lang="tr">“Kaç anten var?” sahada sorulur; maddeler o sayı kadar açılır (6.1, 6.2…). Listeye her anteni ayrı yazmak gerekmez, numaralar kaymaz.</p>
+        <p lang="en">“How many antennas?” is asked on site and the items open that many times (6.1, 6.2…). No need to list each antenna; numbering never shifts.</p></div>
       <div class="kart"><div class="ik">★</div>
         <h3 lang="tr">Rozetler ve istatistikler</h3><h3 lang="en">Badges &amp; statistics</h3>
         <p lang="tr">İlk işten 500 işe rozetler; bugün, bu hafta, bu ay kaç fotoğraf, iş, saha ziyareti ve düzeltilen bulgu. Hepsi telefonda, sıralama yok.</p>
@@ -276,7 +291,8 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin);letter-spacing:.5
         <li><span lang="tr">Sorunlu cevaplar, sınır dışı ölçümler ve notlar en başta “Bulgular” özetinde</span><span lang="en">Problem answers, out-of-range measurements and notes in a “Findings” summary up front</span></li>
         <li><span lang="tr">Düzeltilmeyen bulguların puanlarından saha puanı</span><span lang="en">A site score from the points of unfixed findings</span></li>
         <li><span lang="tr">Rapor sayfası internetsiz açılır; telefonda, tablette, bilgisayarda</span><span lang="en">The web report opens offline on phone, tablet and computer</span></li>
-        <li><span lang="tr">Ayrıca yalnız bulguları içeren kısa PDF</span><span lang="en">Plus a short findings-only PDF</span></li>
+        <li><span lang="tr">Envanter bölümü: değişimler, takılan / sökülen seriler, kablolar çeşide göre toplam metreyle; seri numarasıyla arama</span><span lang="en">Inventory section: replacements, installed / removed serials, cables with totals by type; search by serial number</span></li>
+        <li><span lang="tr">Ayrıca yalnız bulguları içeren kısa PDF; masaüstü programları için <code>rapor.json</code></span><span lang="en">Plus a short findings-only PDF; <code>rapor.json</code> for desktop programs</span></li>
       </ul>
     </div>
     <div class="rapor" aria-hidden="true">
@@ -299,10 +315,28 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin);letter-spacing:.5
     <h2 lang="en">Prepare lists and tasks on a computer</h2>
     <p class="alt-baslik" lang="tr">Tarayıcıda açılır, kurulum ve hesap gerekmez; hazırladığın dosyayı WhatsApp ya da e-postayla gönder, telefonda uygulamayla açılsın. Hiçbir veri gönderilmez; taslağın yalnız kendi tarayıcında durur, “Taslağı temizle” ile silinir. (Araçlar Türkçe.)</p>
     <p class="alt-baslik" lang="en">Runs in the browser, no install or account; send the file you make via WhatsApp or email and open it on the phone with the app. Nothing is uploaded; your draft stays only in your own browser and “Taslağı temizle” (Clear draft) deletes it. (Tools are in Turkish.)</p>
-    <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
-      <a class="dg ana" href="https://rkckglu.github.io/SamCameraGps/cekim-listesi.html"><span lang="tr">Çekim listesi hazırlayıcı →</span><span lang="en">Shot list builder →</span></a>
-      <a class="dg ana" href="https://rkckglu.github.io/SamCameraGps/gorev-listesi.html"><span lang="tr">Görev hazırlayıcı →</span><span lang="en">Task builder →</span></a>
-    </p>
+    <div class="araclar">
+      <div class="arac">
+        <h3 lang="tr">Çekim listesi hazırlayıcı</h3><h3 lang="en">Shot list builder</h3>
+        <p lang="tr">Saha tiplerini, maddeleri, soruları, tekrarlanan grupları ve envanter maddelerini hazırla; dosyayı ekibe gönder.</p>
+        <p lang="en">Build site types, items, questions, repeating groups and inventory items; send the file to your team.</p>
+        <div class="arac-dg">
+          <a class="dg ana" href="https://rkckglu.github.io/SamCameraGps/cekim-listesi.html"><span lang="tr">Tarayıcıda aç →</span><span lang="en">Open in browser →</span></a>
+          <a class="dg ikinci" href="https://rkckglu.github.io/SamCameraGps/cekim-listesi.html" download="SAM-Cekim-Listesi-Hazirlayici.html"><span aria-hidden="true">⬇</span> <span lang="tr">İndir</span><span lang="en">Download</span></a>
+        </div>
+      </div>
+      <div class="arac">
+        <h3 lang="tr">Görev hazırlayıcı</h3><h3 lang="en">Task builder</h3>
+        <p lang="tr">Ekibe hedef ve ödüllü görevler hazırla (iş sayısı, düzeltilen bulgu, belirli madde); görev dosyasını gönder.</p>
+        <p lang="en">Prepare goal-and-reward tasks for your team (job count, fixed findings, specific items); send the task file.</p>
+        <div class="arac-dg">
+          <a class="dg ana" href="https://rkckglu.github.io/SamCameraGps/gorev-listesi.html"><span lang="tr">Tarayıcıda aç →</span><span lang="en">Open in browser →</span></a>
+          <a class="dg ikinci" href="https://rkckglu.github.io/SamCameraGps/gorev-listesi.html" download="SAM-Gorev-Hazirlayici.html"><span aria-hidden="true">⬇</span> <span lang="tr">İndir</span><span lang="en">Download</span></a>
+        </div>
+      </div>
+    </div>
+    <p class="indir-not" lang="tr">İndirilen dosya bilgisayarda internetsiz de açılır; çift tıklaman yeterli.</p>
+    <p class="indir-not" lang="en">The downloaded file also opens offline on your computer; just double-click it.</p>
   </div>
 </section>
 
@@ -334,10 +368,10 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin);letter-spacing:.5
 </footer>
 
 <script>
-
+// ===== DOLDURULACAK =====
 const ILETISIM = "rkckglu@gmail.com";
-const PLAY_LINK = "";  
-
+const PLAY_LINK = "";  // ornek: "https://play.google.com/store/apps/details?id=com.samcameragps.app"
+// ========================
 
 (function () {
   const kok = document.documentElement;
@@ -349,9 +383,9 @@ const PLAY_LINK = "";
       ? "SAM Camera GPS — GPS-stamped photos, shot lists and site reports"
       : "SAM Camera GPS — Konumlu fotoğraf, çekim listesi ve saha raporu";
     document.querySelectorAll(".dil button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dil === d)));
-    try { localStorage.setItem("samgps-dil", d); } catch (e) {  }
+    try { localStorage.setItem("samgps-dil", d); } catch (e) { /* depolama yoksa yalniz bu ziyaret */ }
   }
-  
+  // Varsayilan Turkce; ?lang=en adresiyle ya da daha once secilen dil.
   let d = new URLSearchParams(location.search).get("lang");
   if (!d) { try { d = localStorage.getItem("samgps-dil"); } catch (e) { d = null; } }
   dilSec(d || "tr");
@@ -361,7 +395,7 @@ const PLAY_LINK = "";
     if (ILETISIM) { a.href = "mailto:" + ILETISIM; if (a.closest(".gizlilik")) a.textContent = ILETISIM; }
     else a.removeAttribute("href");
   });
-  
+  // Telefon cizimindeki damga: rastgele demo saat, yer ve koordinat.
   const yerler = [
     ["Çankaya, Ankara", 39.9, 32.85], ["Kadıköy, İstanbul", 40.99, 29.03], ["Bornova, İzmir", 38.46, 27.22],
     ["Nilüfer, Bursa", 40.21, 28.98], ["Selçuklu, Konya", 37.95, 32.49], ["Melikgazi, Kayseri", 38.73, 35.48],
