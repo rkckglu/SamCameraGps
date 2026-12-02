@@ -2,13 +2,12 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<!-- SAM Camera GPS yonetici araci (herkese acik kopya). Hicbir veri gonderilmez; her sey bu tarayicida kalir. Kaynak: araclar/cekim-listesi.html -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Çekim Listesi Hazırlayıcı</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-
+/* SAM Camera GPS cekim listesi hazirlayici. Uygulamanin logosundaki lacivert + sari.
+   Duzen: solda saha tipleri, sagda secili saha tipinin maddeleri (satir satir, klavyeyle hizli). */
 :root {
   --zemin: #EEF1F5;
   --yuzey: #FFFFFF;
@@ -85,6 +84,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
 .cip { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--yuzey2); border: 1px solid var(--cizgi); font-variant-numeric: tabular-nums; }
 .cip.uyari { color: var(--uyari); border-color: var(--uyari); }
 
+/* Ornek (hayalet) fotograf */
 .ornek { display: inline-flex; align-items: center; gap: 6px; }
 .ornek img { width: 36px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--cizgi); cursor: pointer; background: #000; }
 .ornek .x { border: 0; background: none; color: var(--solgun); font-size: 15px; padding: 0 2px; }
@@ -92,6 +92,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
 .not-foto { font-size: 12.5px; color: var(--solgun); }
 .secenek.foto { align-items: flex-start; }
 
+/* Saha bilgileri */
 .turlar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .turlar .et { font-size: 12.5px; color: var(--solgun); font-weight: 700; margin-right: 2px; }
 .turcip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 15px; border: 1.5px solid var(--cizgi); background: var(--yuzey); color: var(--metin); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -115,9 +116,14 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
 .ssatir input.bos { border-color: var(--uyari); }
 .saha .kb { justify-self: start; padding: 6px 12px; }
 
+/* Maddeler */
 .liste { display: grid; gap: 6px; }
 .uyari { display: flex; align-items: center; gap: 8px; margin-top: 6px; border: 1.5px solid #F59E0B; border-radius: 8px; padding: 2px 4px 2px 9px; background: color-mix(in srgb, #FBBF24 12%, var(--yuzey)); }
 .uyari input { flex: 1; border: none; background: none; font: inherit; font-size: 13.5px; padding: 5px 2px; color: var(--metin); outline: none; }
+.env { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; border: 1.5px solid #2563EB; border-radius: 8px; padding: 6px 6px 6px 10px; background: color-mix(in srgb, #2563EB 8%, var(--yuzey)); }
+.env > b { color: #2563EB; font-size: 13px; }
+.env input { flex: 1; min-width: 160px; border: 1px solid var(--cizgi); background: var(--yuzey); font: inherit; font-size: 13.5px; padding: 5px 8px; border-radius: 7px; color: var(--metin); }
+.env .not { width: 100%; font-size: 12px; color: var(--solgun); }
 .bolum { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-left: 10px; border-left: 4px solid var(--sari); }
 .bolum input { flex: 1; border: 1px solid transparent; background: none; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13.5px; padding: 5px 6px; border-radius: 7px; }
 .bolum input:hover, .bolum input:focus { border-color: var(--cizgi); background: var(--yuzey2); }
@@ -140,6 +146,18 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
 .bayrak { border: 1px solid var(--cizgi); background: none; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 600; color: var(--solgun); }
 .bayrak[aria-pressed="true"] { border-color: var(--vurgu); color: var(--vurgu); background: var(--yuzey2); }
 .kosul { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--solgun); }
+.grupBas { margin-top: 10px; border: 1.5px solid var(--vurgu); border-bottom: none; border-radius: 12px 12px 0 0; padding: 10px 12px; background: color-mix(in srgb, var(--vurgu) 7%, var(--yuzey)); display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--solgun); }
+.grupBas .gsatir { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grupBas .gsatir b { color: var(--metin); font-size: 13.5px; }
+.grupBas .gno { color: var(--solgun); flex: 1; }
+.grupBas .etk { color: var(--metin); font-weight: 600; }
+.grupBas input[data-a="grupSoru"] { flex: 1; min-width: 200px; }
+.grupBas .tbilgi { display: flex; flex-direction: column; gap: 6px; }
+.grupBas .tuyari { color: #B45309; background: color-mix(in srgb, #FBBF24 14%, transparent); border-radius: 6px; padding: 4px 8px; line-height: 1.4; }
+.grupBas .onizleme { color: var(--metin); line-height: 1.5; }
+.grupBas .ipucu { line-height: 1.4; }
+.satir.grupUye { margin-left: 0; border-left: 1.5px solid var(--vurgu); border-right: 1.5px solid var(--vurgu); border-radius: 0; background: var(--yuzey); padding-left: 18px; }
+.grupSon { border: 1.5px solid var(--vurgu); border-top: none; border-radius: 0 0 12px 12px; padding: 8px 12px; background: color-mix(in srgb, var(--vurgu) 7%, var(--yuzey)); margin-bottom: 6px; }
 .kosul input { width: 110px; border: 1px solid var(--cizgi); border-radius: 7px; padding: 3px 7px; background: var(--yuzey2); font: 500 12.5px var(--mono); }
 .kosul .h { color: var(--kotu); font-weight: 700; }
 .kosul .e { color: var(--iyi); font-weight: 700; }
@@ -152,6 +170,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
 .ekle-alt { display: flex; gap: 8px; flex-wrap: wrap; }
 .ekle-alt .kb { flex: 1; text-align: center; }
 
+/* Pencere */
 .perde { position: fixed; inset: 0; background: rgba(8,14,26,.55); display: none; place-items: center; padding: 16px; z-index: 20; }
 .perde.acik { display: grid; }
 .pencere { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 16px; padding: 18px; width: min(560px, 100%); display: grid; gap: 12px; max-height: 90vh; overflow: auto; }
@@ -228,6 +247,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     <div class="ekle-alt">
       <button class="kb" id="maddeEkle">＋ Madde ekle</button>
       <button class="kb" id="bolumEkle">＋ Bölüm başlığı</button>
+      <button class="kb" id="grupEkle" title="Sahada sayı sorulur (örn. Kaç adet anten var?), altındaki maddeler o kadar tekrarlanır">⟳ Tekrarlanan grup</button>
     </div>
   </section>
 </main>
@@ -286,6 +306,15 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
   "use strict";
   const DOSYA_TURU = "samcameragps.kategoriler";
   const S = { ACIKLAMA: 80, SORU: 120, KAT: 40, BOLUM: 40 };
+  // Envanter turleri: Takilan / Sokulen / Degisim / Kablo metraji / Diger malzeme
+  const ENV_TURLERI = [["yeni", "Takılan"], ["eski", "Sökülen"], ["degisim", "Değişim"], ["metraj", "Kablo metrajı"], ["diger", "Diğer malzeme"]];
+  const ENV_IPUCU = {
+    yeni: "Sahada yeni takılan malzemenin seri no'su okutulur ya da yazılır.",
+    eski: "Sahada sökülen malzemenin seri no'su okutulur ya da yazılır.",
+    degisim: "Sökülen ve yerine takılan seri no birlikte istenir (tek kayıt).",
+    metraj: "Kablo çeşidi (kesit, örn. NYY 3x2,5 mm²) ile makaradaki baş ve son metre girilir; kullanılan otomatik hesaplanır. Son metre iş sonunda girilebilir.",
+    diger: "Seri no'su olmayan malzeme ve adedi girilir.",
+  };
   const KAYIT = "samgps.cekimListesi.taslak.v1";
   const $ = (id) => document.getElementById(id);
   const rast = () => Math.random().toString(36).slice(2, 8);
@@ -296,6 +325,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
 
   const yeniAdim = (aciklama = "") => ({ id: yeniAdimId(), aciklama, istege: false, atlanamaz: false, soruTuru: "yok", soru: "", hayirAtla: [], evetAtla: [] });
 
+  // ---------- Is turleri (uygulamadaki gibi: Bakim, Ariza, Montaj hazir; yenileri eklenir) ----------
   const VARS_TURLER = [
     { id: "bakim", ad: "Bakım", simge: "construct", renk: "#3B82F6" },
     { id: "ariza", ad: "Arıza", simge: "flash", renk: "#EF4444" },
@@ -303,9 +333,10 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
   ];
   const SIMGELER = ["construct", "flash", "hammer", "search", "build", "water", "flame", "leaf", "car", "home", "cube", "shield-checkmark", "clipboard", "camera"];
   const RENKLER = ["#3B82F6", "#EF4444", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899", "#14B8A6", "#64748B"];
-  
+  // Saha tipinin turleri: yoksa (eski liste) Bakim; silinmis turler atlanir.
   const tipTurleri = (k) => { const l = (k.isTurleri || []).filter((id) => D.turler.some((x) => x.id === id)); return l.length ? l : [D.turler.some((x) => x.id === "bakim") ? "bakim" : D.turler[0].id]; };
 
+  // ---------- Durum ----------
   function ornek() {
     const a = (aciklama, ek = {}) => ({ ...yeniAdim(aciklama), ...ek });
     const m = [
@@ -338,7 +369,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     if (yeni === sonAnlik) return;
     if (geriAlinabilir) {
       gecmis.push(sonAnlik);
-     
+      // Fotograflar buyuk: geri alma gecmisi ~40 MB'yi gecmesin.
       let top = gecmis.reduce((n, x) => n + x.length, 0);
       while (gecmis.length > 60 || (gecmis.length > 3 && top > 40e6)) top -= gecmis.shift().length;
     }
@@ -347,6 +378,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     try { localStorage.setItem(KAYIT, yeni); sigmadi = false; }
     catch { if (!sigmadi) bildir("Taslak tarayıcıya sığmadı (fotoğraflar büyük): sayfayı kapatmadan Dosya indir'i kullan"); sigmadi = true; }
   }
+  // Yazarken her tus vurusu ayri geri alma adimi olmasin: 700 ms sessizlikte bir anlik.
   let yaziZaman = null;
   function yaziKaydet() { clearTimeout(yaziZaman); yaziZaman = setTimeout(() => kaydet(), 700); }
   function geriAl() {
@@ -359,6 +391,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
   }
   const tip = () => D.tipler[D.secili];
 
+  // ---------- Bildirim / onay ----------
   let bz;
   function bildir(m) { const b = $("bildirim"); b.textContent = m; b.classList.add("gor"); clearTimeout(bz); bz = setTimeout(() => b.classList.remove("gor"), 2200); }
   function onayla(metin) {
@@ -373,6 +406,8 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".perde.acik").forEach((p) => p.classList.remove("acik")); });
   document.querySelectorAll(".perde").forEach((p) => p.addEventListener("click", (e) => { if (e.target === p) p.classList.remove("acik"); }));
 
+  // ---------- Saha tipleri ----------
+  // Saha tipleri: tikla sec; ↑ ↓ dugmeleri, Alt+↑↓ ya da ⋮⋮ ile surukleyerek sira degisir (uygulamaya bu sirayla gider).
   function cizTipler() {
     const n = D.tipler.length;
     $("tipler").innerHTML = D.tipler.map((t, i) =>
@@ -416,7 +451,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     D.secili = D.tipler.indexOf(secili); tipSur = -1; tipHedefTemizle(); kaydet(); cizTipler();
   });
   $("tipler").addEventListener("dragend", () => { tipSur = -1; tipHedefTemizle(); document.querySelectorAll(".tipsatir.surukle").forEach((x) => x.classList.remove("surukle")); });
-  
+  // Taslagi temizle: bu tarayicidaki kayitli liste silinir, bos bir saha tipiyle baslanir (Geri al ile donulebilir).
   $("taslakSil").onclick = async () => {
     if (!(await onayla("Bu tarayıcıdaki taslak (bütün saha tipleri ve maddeler) silinecek. Silmek istiyor musunuz? İndirdiğiniz .samliste dosyaları etkilenmez; hemen ardından “Geri al” ile geri alabilirsiniz."))) return;
     D = { tipler: [{ id: yeniKatId(), ad: "YENİ SAHA TİPİ", adimlar: [yeniAdim()], sahaSorulari: [], isTurleri: ["bakim"] }], secili: 0, turler: VARS_TURLER.map((x) => ({ ...x })) };
@@ -440,12 +475,14 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     D.secili = Math.max(0, D.secili - 1); kaydet(); cizHepsi();
   };
 
+  // ---------- Kosullar: "2-3, 5" <-> id listesi ----------
   function noMetni(idler, adimlar) {
     const n = idler.map((id) => adimlar.findIndex((a) => a.id === id) + 1).filter((x) => x > 0).sort((a, b) => a - b);
     return [...new Set(n)].join(",");
   }
   function noCoz(metin, adimlar, kendiIndeks) {
     const s = new Set();
+    // "2,3,4" ya da aralik "4-7" (karisik da olur: "2,4-7,9"); bosluk, nokta ve noktali virgul de ayirir.
     for (const par of metin.split(/[,;.\s]+/)) {
       const sayilar = par.split(/[-–]+/).map((x) => parseInt(x, 10)).filter((x) => Number.isFinite(x));
       if (!sayilar.length) continue;
@@ -454,28 +491,85 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     }
     return [...s];
   }
+  // Hangi madde(ler) bu maddeyi atlatabilir?
   function atlatanlar(adimlar, id) {
     const r = [];
     adimlar.forEach((a, i) => { if (a.soruTuru !== "evetHayir") return; if (a.hayirAtla.includes(id)) r.push(i + 1 + " Hayır"); if (a.evetAtla.includes(id)) r.push(i + 1 + " Evet"); });
     return r;
   }
 
+  // ---------- Maddeler ----------
   const IKON = {
     yukari: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
     asagi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>',
     araya: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v8M8 12h8"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>',
     sil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
   };
+  // ---------- Tekrarlanan grup: ust kutuda tek soru ("Kac anten var?"), altinda alt maddeler ----------
+  // Veride grup = ard arda ve ayni soruyu tasiyan maddeler (uygulama da boyle okur); soru her uyede ayni tutulur.
+  const tekrarEsit = (x, y) => (x || "").trim().toLocaleLowerCase("tr") === (y || "").trim().toLocaleLowerCase("tr");
+  function tekrarGrubuBul(ad, i) {
+    let bas = i, son = i;
+    while (bas > 0 && ad[bas - 1].tekrar && tekrarEsit(ad[bas - 1].tekrar.soru, ad[i].tekrar.soru)) bas--;
+    while (son + 1 < ad.length && ad[son + 1].tekrar && tekrarEsit(ad[son + 1].tekrar.soru, ad[i].tekrar.soru)) son++;
+    return { bas, son };
+  }
+  // Grup ust kutusunun bilgi kismi (uyarilar + onizleme); yazarken yerinde guncellenir.
+  function grupBilgi(ad, bas, son) {
+    const soru = ad[bas].tekrar.soru;
+    const uyarilar = [];
+    if (!soru.trim()) uyarilar.push("Soruyu yazın (örn. Kaç adet anten var?). Soru boşsa grup uygulamaya tekrarsız aktarılır.");
+    if (/\{n\}/i.test(soru)) uyarilar.push("Bu kutu yalnız sahada sorulacak <b>soru</b> içindir. Fotoğrafların adlarını aşağıya <b>alt madde</b> olarak ekleyin.");
+    const coklu = []; const adsiz = [];
+    for (let j = bas; j <= son; j++) {
+      if ((ad[j].aciklama.match(/\{n\}/gi) || []).length > 1 || /,\s*\{n\}/i.test(ad[j].aciklama)) coklu.push(j + 1);
+      if (ad[j].aciklama.trim() && !/\{n\}/i.test(ad[j].aciklama)) adsiz.push(j + 1);
+    }
+    if (coklu.length) uyarilar.push(`${coklu.join(", ")}. madde birden çok fotoğraf adı içeriyor: her madde <b>tek fotoğraftır</b>. Her fotoğraf için ayrı alt madde ekleyin.`);
+    if (adsiz.length) uyarilar.push(`${adsiz.join(", ")}. maddenin adında <code>{n}</code> yok: her tekrarda aynı adla görünür (yalnız numara ayırır). İsterseniz adın başına <code>{n}.</code> ekleyin.`);
+    const ornek = Math.min(2, Math.max(1, ad[bas].tekrar.enCok));
+    const satir = [];
+    for (let n = 1; n <= ornek; n++) {
+      const l = [];
+      for (let j = bas; j <= son; j++) l.push(`${j + 1}.${n} ${kac((ad[j].aciklama || "…").replace(/\{n\}/gi, String(n)))}`);
+      satir.push(l.join(" · "));
+    }
+    return uyarilar.map((u) => `<span class="tuyari">⚠ ${u}</span>`).join("") +
+      `<span class="onizleme"><b>Sahada (örn. ${ornek} girilirse) ${son - bas + 1 === 1 ? "1 fotoğraf" : son - bas + 1 + " fotoğraf"} × ${ornek}:</b><br>${satir.join("<br>")}</span>`;
+  }
+  function grupBasi(ad, bas, son) {
+    const t = ad[bas].tekrar;
+    return `<div class="grupBas" data-i="${bas}">
+      <div class="gsatir"><b>⟳ Tekrarlanan grup</b><span class="gno">${bas + 1}${son > bas ? "–" + (son + 1) : ""}. maddeler</span><button class="ib sil" data-a="grupCoz" title="Grubu çöz: alt maddeler normal maddeye döner">${IKON.sil}</button></div>
+      <div class="gsatir"><span class="etk">Sahada sorulacak soru</span><input class="${t.soru.trim() ? "" : "bos"}" data-a="grupSoru" value="${kac(t.soru)}" maxlength="${S.SORU}" placeholder="Örn. Kaç adet anten var?" aria-label="Sahada sorulacak soru"> En çok <input data-a="grupEnCok" value="${t.enCok}" inputmode="numeric" style="width:56px" aria-label="En çok"></div>
+      <div class="tbilgi">${grupBilgi(ad, bas, son)}</div>
+      <div class="ipucu">Aşağıdaki alt maddeler sahada girilen sayı kadar, sırayla tekrarlanır: önce 1. antenin bütün maddeleri, sonra 2. antenin… Madde adına <code>{n}</code> yazarsan anten numarasıyla değişir (örn. “{n}. anten yönü”). Puan bir kez sayılır; alt maddelerde koşullu atlama olmaz.</div>
+    </div>`;
+  }
+  function grupSonu(son) {
+    return `<div class="grupSon" data-i="${son}"><button class="kb" data-a="grupMaddeEkle">＋ Bu gruba alt madde ekle</button></div>`;
+  }
+  function tekrarBilgileriniGuncelle() {
+    const ad = tip().adimlar;
+    document.querySelectorAll("#liste .grupBas").forEach((g) => {
+      const bas = +g.dataset.i; if (!ad[bas] || !ad[bas].tekrar) return;
+      const { son } = tekrarGrubuBul(ad, bas);
+      g.querySelector(".tbilgi").innerHTML = grupBilgi(ad, bas, son);
+    });
+  }
   function cizListe() {
     const ad = tip().adimlar;
     $("liste").innerHTML = ad.map((a, i) => {
       const bolum = a.bolum !== undefined
         ? `<div class="bolum" data-i="${i}"><input data-a="bolum" value="${kac(a.bolum)}" maxlength="${S.BOLUM}" placeholder="BÖLÜM BAŞLIĞI (örn. SAHA İÇİ)" aria-label="Bölüm başlığı"><button class="ib" data-a="bolumYukari" title="Başlığı bir madde yukarı taşı" ${i === 0 ? "disabled" : ""}>↑</button><button class="ib" data-a="bolumAsagi" title="Başlığı bir madde aşağı taşı" ${i >= ad.length - 1 ? "disabled" : ""}>↓</button><button class="ib sil" data-a="bolumSil" title="Başlığı kaldır">${IKON.sil}</button></div>` : "";
       const sonraki = ad.length - i - 1;
-      const kosul = a.soruTuru === "evetHayir" && sonraki > 0
+      const kosul = a.soruTuru === "evetHayir" && sonraki > 0 && !a.tekrar
         ? `<div class="kosul"><span class="e">Evet</span> ise atla <input data-a="evetAtla" value="${kac(noMetni(a.evetAtla, ad))}" placeholder="örn. ${[i + 2, i + 3].filter((x) => x <= ad.length).join(",")}" aria-label="Evet ise atlanacak madde numaraları"><span class="h">Hayır</span> ise atla <input data-a="hayirAtla" value="${kac(noMetni(a.hayirAtla, ad))}" placeholder="örn. ${i + 2}" aria-label="Hayır ise atlanacak madde numaraları"></div>` : "";
       const at = atlatanlar(ad, a.id);
-      return bolum + `<div class="satir" data-i="${i}" draggable="false">
+      const grup = a.tekrar ? tekrarGrubuBul(ad, i) : null;
+      const ust = grup && grup.bas === i ? grupBasi(ad, grup.bas, grup.son) : "";
+      const alt = grup && grup.son === i ? grupSonu(i) : "";
+      return bolum + ust + `<div class="satir${grup ? " grupUye" : ""}" data-i="${i}" draggable="false">
         <div class="tut" title="Sürükle" data-a="tut" draggable="true">⋮⋮</div>
         <div class="no">${i + 1}</div>
         <div class="govde">
@@ -491,11 +585,14 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
             ${a.soruTuru === "evetHayir" && a.sorunluCevap !== "yok" ? `<button class="bayrak" data-a="bco" aria-pressed="${!!a.bco}" title="Bulguya düşünce BCO (bölge çözüm ortağı) tespiti açılabilir">BCO açılabilir</button>` : ""}
             ${a.bolum === undefined ? `<button class="bayrak" data-a="bolumEkle">＋ Başlık</button>` : ""}
             ${a.uyari === undefined ? `<button class="bayrak" data-a="uyariEkle" title="Çekimde bu maddeye gelince ekranda kayarak gösterilir (6 sn)">⚠ Uyarı notu</button>` : ""}
+            ${a.envanter === undefined ? `<button class="bayrak" data-a="envEkle" title="Sahada bu maddede seri no okutulur / yazılır (takılan, sökülen, değişim) ya da kablo metrajı girilir">▦ Envanter</button>` : ""}
+            ${a.tekrar === undefined ? `<button class="bayrak" data-a="tekrarEkle" title="Bu maddeyi tekrarlanan grup yapar: sahada sayı sorulur (örn. Kaç adet anten var?), alt maddeler o kadar tekrarlanır">⟳ Tekrarlanan grup</button>` : `<button class="bayrak" data-a="tekrarSil" title="Bu maddeyi gruptan çıkarır (normal madde olur)">Gruptan çıkar</button>`}
             ${a.ornek
               ? `<span class="ornek"><img src="data:image/jpeg;base64,${a.ornek}" alt="Örnek fotoğraf" title="Değiştir" data-a="ornekSec"><button class="x" data-a="ornekSil" title="Örnek fotoğrafı kaldır">✕</button></span>`
               : `<button class="bayrak" data-a="ornekSec">📷 Örnek fotoğraf</button>`}
             ${at.length ? `<span class="atlatan">↳ ${kac(at.join(", "))} cevabında atlanır</span>` : ""}
           </div>
+          ${a.envanter ? `<div class="env"><b>▦ Envanter</b><span class="seg" role="group" aria-label="Envanter türü">${ENV_TURLERI.map(([v, ad]) => `<button data-a="envTur" data-v="${v}" aria-pressed="${a.envanter.tur === v}">${ad}</button>`).join("")}</span><input data-a="envMalz" value="${kac(a.envanter.malzeme || "")}" maxlength="60" placeholder="${a.envanter.tur === "metraj" ? "Kablo türü (örn. Fiber 12 core)" : "Malzeme (örn. Modem)"}" aria-label="Malzeme">${["yeni", "eski", "degisim", "metraj"].includes(a.envanter.tur) ? `<button class="bayrak" data-a="envEtiket" aria-pressed="${!!a.envanter.etiketFoto}" title="${a.envanter.tur === "metraj" ? "Her kablonun fotoğrafı zorunlu" : "Seri etiketinin fotoğrafı zorunlu"}; maddenin fotoğrafı sayılır">📷 ${a.envanter.tur === "metraj" ? "Kablo fotoğrafı" : "Etiket fotoğrafı"}</button>` : ""}<button class="bayrak" data-a="envCoklu" aria-pressed="${!!a.envanter.coklu}" title="Sayı sahada belli olur (3, 4, 5 modem, birden çok kablo çeşidi...): her seri / kablo kendi fotoğraflarıyla kaydedilir, sonra 'Başka var mı?' sorulur">Birden çok seri / kayıt</button><button class="ib sil" data-a="envSil" title="Envanteri kaldır">${IKON.sil}</button><span class="not">${ENV_IPUCU[a.envanter.tur]}</span></div>` : ""}
           ${a.uyari !== undefined ? `<div class="uyari">⚠<input data-a="uyari" value="${kac(a.uyari)}" maxlength="140" placeholder="Uyarı notu (örn. Panoya dokunmadan önce enerjiyi kes!)" aria-label="Uyarı notu"><button class="ib sil" data-a="uyariSil" title="Uyarı notunu kaldır">${IKON.sil}</button></div>` : ""}
           ${a.soruTuru === "evetHayir" ? `<div class="kosul">Sorun sayılan cevap: <span class="seg" role="group" aria-label="Sorun sayılan cevap" title="Seçiliye tekrar basınca hiçbiri: cevap sorun sayılmaz, yalnız rapora yazılır"><button data-a="sorunlu" data-v="hayir" aria-pressed="${(a.sorunluCevap || "hayir") === "hayir"}">Hayır</button><button data-a="sorunlu" data-v="evet" aria-pressed="${a.sorunluCevap === "evet"}">Evet</button></span>${a.sorunluCevap === "yok" ? '<span style="color:var(--solgun);font-size:12px">Hiçbiri (sorun sayılmaz)</span>' : ""} &nbsp; Fotoğraf: <span class="seg" role="group" aria-label="Fotoğraf hangi cevapta istensin"><button data-a="fotoc" data-v="" aria-pressed="${!a.fotoCevap}">Her cevapta</button><button data-a="fotoc" data-v="evet" aria-pressed="${a.fotoCevap === "evet"}">Evet ise</button><button data-a="fotoc" data-v="hayir" aria-pressed="${a.fotoCevap === "hayir"}">Hayır ise</button></span>${a.sorunluCevap !== "yok" ? ` &nbsp; Puan <input data-a="puan" value="${a.puan ?? ""}" inputmode="decimal" placeholder="örn. 3" style="width:70px" aria-label="Puan" title="Madde bulguya düşerse puanı; düzeltilmeyen bulguların puanları raporda saha puanı olarak toplanır">` : ""}</div>` : ""}
           ${a.soruTuru === "olcum" ? `<div class="kosul">Birim <input data-a="birim" value="${kac(a.birim || "")}" maxlength="12" placeholder="°C" style="width:70px" aria-label="Birim"> En az <input data-a="enAz" value="${a.enAz ?? ""}" inputmode="decimal" placeholder="—" style="width:80px" aria-label="En az"> En çok <input data-a="enCok" value="${a.enCok ?? ""}" inputmode="decimal" placeholder="—" style="width:80px" aria-label="En çok"> <span style="color:var(--solgun)">Sınır dışı değer raporda bulgu olur.</span></div>` : ""}
@@ -507,7 +604,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
           <button class="ib" data-a="araya" title="Altına madde ekle">${IKON.araya}</button>
           <button class="ib sil" data-a="sil" title="Sil">${IKON.sil}</button>
         </div>
-      </div>`;
+      </div>` + alt;
     }).join("");
     cizOzet();
   }
@@ -516,6 +613,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     const soru = ad.filter((a) => a.soruTuru !== "yok").length;
     const bolum = ad.filter((a) => a.bolum && a.bolum.trim()).length;
     const kosul = ad.filter((a) => a.hayirAtla.length || a.evetAtla.length).length;
+    const tekrar = ad.filter((a) => a.tekrar).length;
     const bos = ad.filter((a) => !a.aciklama.trim()).length;
     const soruBos = ad.filter((a) => a.soruTuru !== "yok" && !a.soru.trim()).length;
     $("ozet").innerHTML = [
@@ -523,15 +621,17 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
       `<span class="cip">${soru} soru</span>`,
       bolum ? `<span class="cip">${bolum} bölüm</span>` : "",
       kosul ? `<span class="cip">${kosul} koşullu soru</span>` : "",
+      tekrar ? `<span class="cip">${tekrar} tekrarlanan madde</span>` : "",
       bos ? `<span class="cip uyari">${bos} boş madde (aktarılmaz)</span>` : "",
       soruBos ? `<span class="cip uyari">${soruBos} sorunun metni yok</span>` : "",
     ].join("");
   }
+  // ---------- Saha bilgileri: bakim baslarken fotograflardan once sorulan sorular ----------
   const SAHA_SORU = 120;
   const yeniSahaSorusu = () => ({ id: "saha_" + Date.now() + "_" + rast(), soru: "", zorunlu: false });
   function cizSaha() {
     const l = tip().sahaSorulari || [];
-   
+    // Saha tipi birden cok ture bagliysa her soruda "hangi islerde sorulsun" cipleri (hepsi secili = kisit yok).
     const tt = tipTurleri(tip()).map((id) => D.turler.find((x) => x.id === id));
     const turSatiri = (q, i) => tt.length < 2 ? "" : `<div class="sturler">Sorulacağı işler:${tt.map((x) => {
       const sec = !(q.isTurleri && q.isTurleri.length) || q.isTurleri.includes(x.id);
@@ -578,6 +678,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     kaydet(); cizSaha();
   });
 
+  // Saha tipinin bagli oldugu is turleri: tikla ac/kapa (en az biri kalir). Ayni saha hem bakimda hem arizada kullanilabilir.
   function cizTurler() {
     const sec = tipTurleri(tip());
     $("turlar").innerHTML = `<span class="et">İş türleri:</span>` + D.turler.map((x) => {
@@ -624,8 +725,16 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     const ad = tip().adimlar; const j = i + yon; if (j < 0 || j >= ad.length) return;
     [ad[i], ad[j]] = [ad[j], ad[i]]; kosullariTemizle(ad); kaydet(); cizListe(); cizTipler(); odakla(j);
   }
-  function araya(i, aciklama = "") { tip().adimlar.splice(i + 1, 0, yeniAdim(aciklama)); kaydet(); cizListe(); cizTipler(); odakla(i + 1); }
-  
+  // grubaKat: i bir grubun uyesiyse yeni madde ayni gruba (ayni soru) eklenir.
+  function araya(i, aciklama = "", grubaKat = false) {
+    const ad = tip().adimlar; const y = yeniAdim(aciklama);
+    if (grubaKat && ad[i] && ad[i].tekrar) y.tekrar = { soru: ad[i].tekrar.soru, enCok: ad[i].tekrar.enCok };
+    ad.splice(i + 1, 0, y); kaydet(); cizListe(); cizTipler(); odakla(i + 1);
+  }
+  function grupSorusunaOdaklan(i) {
+    requestAnimationFrame(() => { const el = document.querySelector(`.grupBas[data-i="${i}"] input[data-a="grupSoru"]`); if (el) { el.focus(); el.scrollIntoView({ block: "nearest" }); } });
+  }
+  // Uygulamadaki kural: kosul yalnizca kendinden SONRAKI ve var olan maddeleri, yalnizca Evet/Hayir'da.
   function kosullariTemizle(ad) {
     ad.forEach((a, i) => {
       const sonra = new Set(ad.slice(i + 1).map((x) => x.id));
@@ -638,10 +747,16 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
   L.addEventListener("input", (e) => {
     const el = e.target; const satir = el.closest("[data-i]"); if (!satir) return;
     const i = +satir.dataset.i; const a = tip().adimlar[i]; const ne = el.dataset.a;
-    if (ne === "aciklama") { a.aciklama = el.value; el.classList.toggle("bos", !el.value.trim()); }
+    if (ne === "aciklama") { a.aciklama = el.value; el.classList.toggle("bos", !el.value.trim()); if (tip().adimlar.some((x) => x.tekrar)) tekrarBilgileriniGuncelle(); }
     else if (ne === "soru") { a.soru = el.value; el.classList.toggle("bos", !el.value.trim()); }
     else if (ne === "bolum") { a.bolum = buyuk(el.value); }
     else if (ne === "uyari") { a.uyari = el.value; }
+    else if (ne === "envMalz" && a.envanter) { a.envanter.malzeme = el.value; }
+    else if (ne === "grupSoru" && a.tekrar) {
+      const ad = tip().adimlar; const { bas, son } = tekrarGrubuBul(ad, i);
+      for (let j = bas; j <= son; j++) ad[j].tekrar.soru = el.value;
+      el.classList.toggle("bos", !el.value.trim()); tekrarBilgileriniGuncelle();
+    }
     else return;
     cizOzet(); yaziKaydet();
   });
@@ -657,6 +772,13 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
       const a = tip().adimlar[+el.closest(".satir").dataset.i];
       if (ne === "birim") { const v = el.value.trim().slice(0, 12); if (v) a.birim = v; else delete a.birim; }
       else { const t = el.value.trim().replace(",", "."); const n = Number(t); if (!t) delete a[ne]; else if (Number.isFinite(n)) a[ne] = n; }
+      kaydet(); cizListe(); return;
+    }
+    if (ne === "grupEnCok") {
+      const ad = tip().adimlar; const i = +el.closest("[data-i]").dataset.i;
+      if (!ad[i] || !ad[i].tekrar) return;
+      const n = Math.floor(Number(el.value.replace(/\D/g, ""))); const { bas, son } = tekrarGrubuBul(ad, i);
+      for (let j = bas; j <= son; j++) ad[j].tekrar.enCok = n >= 1 ? Math.min(n, 20) : 1;
       kaydet(); cizListe(); return;
     }
     if (ne !== "hayirAtla" && ne !== "evetAtla") return;
@@ -675,6 +797,22 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     else if (ne === "atlanamaz") { a.atlanamaz = !a.atlanamaz; if (a.atlanamaz) a.istege = false; kaydet(); cizListe(); }
     else if (ne === "galeriYok") { if (a.galeriYok) delete a.galeriYok; else a.galeriYok = true; kaydet(); cizListe(); }
     else if (ne === "bco") { if (a.bco) delete a.bco; else a.bco = true; kaydet(); cizListe(); }
+    else if (ne === "tekrarEkle") {
+      // Madde yeni bir grubun ilk alt maddesi olur; soru ust kutuya yazilir.
+      a.tekrar = { soru: "", enCok: 12 }; a.hayirAtla = []; a.evetAtla = [];
+      // Bos soru komsu bos sorulu gruba yapismasin diye gecici benzersiz isaret yok: bos sorular ayri ayri gosterilir.
+      kaydet(); cizListe(); grupSorusunaOdaklan(i);
+    }
+    else if (ne === "tekrarSil") {
+      // Gruptan cikan madde grubun ortasindaysa grup ikiye bolunur; ust ve alt parca ayni soruyla kalir.
+      delete a.tekrar; kaydet(); cizListe();
+    }
+    else if (ne === "grupCoz") {
+      const { bas, son } = tekrarGrubuBul(ad, i);
+      for (let j = bas; j <= son; j++) delete ad[j].tekrar;
+      kaydet(); cizListe();
+    }
+    else if (ne === "grupMaddeEkle") araya(i, "{n}. ", true);
     else if (ne === "bolumEkle") { a.bolum = ""; kaydet(); cizListe(); requestAnimationFrame(() => document.querySelector(`.bolum[data-i="${i}"] input`)?.focus()); }
     else if (ne === "bolumSil") { delete a.bolum; kaydet(); cizListe(); }
     else if (ne === "bolumYukari" || ne === "bolumAsagi") {
@@ -687,11 +825,16 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     }
     else if (ne === "uyariEkle") { a.uyari = ""; kaydet(); cizListe(); requestAnimationFrame(() => document.querySelector(`.satir[data-i="${i}"] .uyari input`)?.focus()); }
     else if (ne === "uyariSil") { delete a.uyari; kaydet(); cizListe(); }
+    else if (ne === "envEkle") { a.envanter = { tur: "yeni" }; kaydet(); cizListe(); }
+    else if (ne === "envSil") { delete a.envanter; kaydet(); cizListe(); }
+    else if (ne === "envTur" && a.envanter) { a.envanter.tur = b.dataset.v; if (!["yeni", "eski", "degisim", "metraj"].includes(a.envanter.tur)) delete a.envanter.etiketFoto; kaydet(); cizListe(); }
+    else if (ne === "envEtiket" && a.envanter) { if (a.envanter.etiketFoto) delete a.envanter.etiketFoto; else a.envanter.etiketFoto = true; kaydet(); cizListe(); }
+    else if (ne === "envCoklu" && a.envanter) { if (a.envanter.coklu) delete a.envanter.coklu; else a.envanter.coklu = true; kaydet(); cizListe(); }
     else if (ne === "ornekSec") { ornekHedef = i; $("ornekDosya").click(); }
     else if (ne === "ornekSil") { if (!(await onayla(`${i + 1}. maddenin örnek fotoğrafı kaldırılacak.`))) return; delete a.ornek; kaydet(); cizListe(); }
     else if (ne === "yukari") tasi(i, -1);
     else if (ne === "asagi") tasi(i, 1);
-    else if (ne === "araya") araya(i);
+    else if (ne === "araya") araya(i, a.tekrar ? "{n}. " : "", true);
     else if (ne === "sil") {
       if (a.aciklama.trim() && !(await onayla(`${i + 1}. madde “${a.aciklama}” silinecek.`))) return;
       if (a.bolum !== undefined && ad[i + 1] && ad[i + 1].bolum === undefined) ad[i + 1].bolum = a.bolum;
@@ -707,14 +850,16 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
       // Imlecten sonrasi yeni maddeye tasinir (metin bolme); sondaysa bos madde.
       if (el.dataset.a === "aciklama" && el.selectionStart < el.value.length) {
         const kalan = el.value.slice(el.selectionStart).trim(); ad[i].aciklama = el.value.slice(0, el.selectionStart).trim();
-        return araya(i, kalan);
+        return araya(i, kalan, true);
       }
-      return araya(i);
+      return araya(i, ad[i].tekrar ? "{n}. " : "", true);
     }
+    // Silme tusu yalniz yaziyi siler; bos maddeyi silmez (basili tutunca onceki maddeler gitmesin). Madde silmek: cop kutusu.
     if (e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) { e.preventDefault(); clearTimeout(yaziZaman); tasi(i, e.key === "ArrowUp" ? -1 : 1); return; }
     if (!e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown") && el.dataset.a === "aciklama") { e.preventDefault(); odakla(i + (e.key === "ArrowUp" ? -1 : 1)); }
   });
 
+  // Surukle-birak siralama
   let surIndeks = -1;
   L.addEventListener("dragstart", (e) => {
     const t = e.target.closest?.(".tut"); if (!t) { e.preventDefault(); return; }
@@ -734,6 +879,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
   });
   L.addEventListener("dragend", () => { surIndeks = -1; hedefTemizle(); document.querySelectorAll(".surukle").forEach((x) => x.classList.remove("surukle")); });
 
+  // ---------- Ornek (hayalet) fotograf: bilgisayardan secilir, sayfada kucultulur ----------
   let ornekHedef = -1;
   function resimKucult(dosya) {
     return new Promise((coz, red) => {
@@ -756,15 +902,31 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
   });
 
   $("maddeEkle").onclick = () => araya(tip().adimlar.length - 1);
+  $("grupEkle").onclick = () => {
+    const ad = tip().adimlar; const a = yeniAdim("{n}. "); a.tekrar = { soru: "", enCok: 12 };
+    ad.push(a); kaydet(); cizListe(); cizTipler(); grupSorusunaOdaklan(ad.length - 1);
+  };
   $("bolumEkle").onclick = () => {
     const ad = tip().adimlar; const a = yeniAdim(); a.bolum = ""; ad.push(a); kaydet(); cizListe(); cizTipler();
     requestAnimationFrame(() => { const el = document.querySelector(`.bolum[data-i="${ad.length - 1}"] input`); el?.focus(); el?.scrollIntoView({ block: "nearest" }); });
   };
 
+  // ---------- Envanter tanimi (uygulamadaki envanterTanimiCoz ile ayni kurallar) ----------
+  function envanterTemiz(v) {
+    if (!v || !ENV_TURLERI.some(([t]) => t === v.tur)) return null;
+    const o = { tur: v.tur };
+    const m = typeof v.malzeme === "string" ? v.malzeme.trim().slice(0, 60) : "";
+    if (m) o.malzeme = m;
+    if (v.etiketFoto === true && ["yeni", "eski", "degisim", "metraj"].includes(v.tur)) o.etiketFoto = true;
+    if (v.coklu === true) o.coklu = true;
+    return o;
+  }
+
+  // ---------- Disa aktarma (uygulamanin bicimi) ----------
   function disaMetni(tipler, fotolu = false) {
     const ornekler = {};
     const kategoriler = tipler.map((k) => {
-     
+      // Bos maddeler atilir; bos maddenin basligi sonrakine gecer (uygulamadaki kural).
       const ad = []; let bekleyen;
       for (const a of k.adimlar) {
         if (!a.aciklama.trim()) { if (a.bolum && a.bolum.trim()) bekleyen = a.bolum; continue; }
@@ -778,12 +940,14 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
         if (a.soruTuru === "evetHayir" && a.sorunluCevap !== "yok" && typeof a.puan === "number" && Number.isFinite(a.puan)) o.puan = a.puan;
         if (a.galeriYok) o.galeriYok = true;
         if (a.bco && a.soruTuru === "evetHayir" && a.sorunluCevap !== "yok") o.bco = true;
+        const en = envanterTemiz(a.envanter); if (en) o.envanter = en;
+        if (a.tekrar && a.tekrar.soru.trim()) { o.tekrar = { soru: a.tekrar.soru.trim().slice(0, S.SORU), enCok: Math.min(20, Math.max(1, Math.floor(a.tekrar.enCok) || 12)) }; o.hayirAtla = []; o.evetAtla = []; }
         if (a.soruTuru === "olcum") {
           if (a.birim) o.birim = a.birim;
           let en = a.enAz, ek = a.enCok; if (en !== undefined && ek !== undefined && en > ek) [en, ek] = [ek, en];
           if (en !== undefined) o.enAz = en; if (ek !== undefined) o.enCok = ek;
         }
-        
+        // Yalniz cekim listesine eklenmis ornek fotograf (uygulamadaki bicim: "ornek:<ad>" + ust "ornekler").
         if (fotolu && a.ornek) { const ad = a.id + ".jpg"; ornekler[ad] = a.ornek; o.ornekUri = "ornek:" + ad; }
         ad.push(o);
       }
@@ -794,7 +958,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
       });
       return { id: k.id, ad: buyuk(k.ad.trim() || "ADSIZ").slice(0, S.KAT), adimlar: ad, ...(saha.length ? { sahaSorulari: saha } : {}), isTurleri: tipTurleri(k) };
     });
-    
+    // Kullanilan is turlerinin tanimlari: telefonda yoksa olusur (ayni ad varsa onunla eslesir).
     const kullanilan = new Set(kategoriler.flatMap((k) => k.isTurleri));
     const isTurleri = D.turler.filter((x) => kullanilan.has(x.id));
     if (Object.keys(ornekler).length) return JSON.stringify({ tur: DOSYA_TURU, surum: 1, kategoriler, isTurleri, ornekler });
@@ -818,7 +982,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     const m = disaMetni(kapsam());
     try { await navigator.clipboard.writeText(m); bildir("Kopyalandı. Telefonda Panodan içe aktar."); }
     catch {
-     
+      // Pano izni yoksa metni sec, kullanici kopyalasin.
       $("iceMetin").value = m; kapat("disaPerde"); ac("icePerde"); $("iceMetin").select(); bildir("Seçili metni Ctrl+C ile kopyala");
     }
   };
@@ -828,7 +992,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     const m = disaMetni(kapsam(), fotolu);
     const claude = window.claude;
     if (claude && typeof claude.use === "function") {
-     
+      // Yayinlanmis sayfa: dosya indirme izni ile (.samliste uzantisina izin yok; .json uygulamada da acilir).
       try {
         const dl = await claude.use("downloads");
         if (!dl) { bildir("Bu görünümde indirme yok; Kopyala'yı kullan"); return; }
@@ -843,6 +1007,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); bildir("Dosya indirildi");
   };
 
+  // ---------- Ice aktarma ----------
   function iceAl(metin) {
     let d; try { d = JSON.parse(metin); } catch { bildir("Metin okunamadı: SAM Camera GPS listesi değil"); return false; }
     const ham = d && d.tur === DOSYA_TURU ? d.kategoriler : d && d.tur === "samcamera.cekimListesi" ? d.listeler : null;
@@ -873,6 +1038,8 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
         if (tur === "evetHayir" && typeof a.puan === "number" && Number.isFinite(a.puan) && a.puan >= 0) o.puan = Math.round(a.puan * 100) / 100;
         if (a.galeriYok === true) o.galeriYok = true;
         if (a.bco === true && tur === "evetHayir") o.bco = true;
+        const en = envanterTemiz(a.envanter); if (en) o.envanter = en;
+        if (a.tekrar && typeof a.tekrar.soru === "string" && a.tekrar.soru.trim()) { const n = Math.floor(Number(a.tekrar.enCok)); o.tekrar = { soru: a.tekrar.soru.trim().slice(0, S.SORU), enCok: n >= 1 && n <= 20 ? n : 12 }; o.hayirAtla = []; o.evetAtla = []; }
         if (tur === "olcum") {
           if (typeof a.birim === "string" && a.birim.trim()) o.birim = a.birim.trim().slice(0, 12);
           if (typeof a.enAz === "number" && Number.isFinite(a.enAz)) o.enAz = a.enAz;
@@ -893,7 +1060,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
       if (i >= 0) { D.tipler[i] = yeni; guncellenen++; } else { D.tipler.push(yeni); eklenen++; }
     }
     if (!eklenen && !guncellenen) { bildir("İçinde saha tipi yok"); return false; }
-    
+    // Ilk acilistaki ornek dokunulmadan kaldiysa at.
     kaydet(); cizHepsi(); bildir(`${eklenen} eklendi, ${guncellenen} güncellendi`); return true;
   }
   $("iceAc").onclick = () => { $("iceMetin").value = ""; ac("icePerde"); };
@@ -910,6 +1077,8 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (!f) return; e.preventDefault(); dosyaOku(f);
   });
 
+  // ---------- Tema, kisayollar ----------
+  // Varsayilan gunduz modu; koyu yalnizca dugmeyle (secim bu tarayicida hatirlanir).
   try { if (localStorage.getItem("samgps.tema") === "koyu") document.documentElement.dataset.tema = "koyu"; } catch {}
   $("tema").onclick = () => {
     const yeni = document.documentElement.dataset.tema === "koyu" ? "acik" : "koyu";
