@@ -95,6 +95,7 @@ label.k { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; color: v
   <div class="bosluk"></div>
   <button class="ub" id="iceAc">Dosya aç</button>
   <button class="ub" id="tema">Açık / koyu</button>
+  <button class="ub" id="taslakSil" title="Bu tarayıcıdaki taslağı siler">Taslağı temizle</button>
   <button class="ub ana" id="indir">Dosyayı indir (.samgorev)</button>
 </header>
 
@@ -336,6 +337,10 @@ label.k { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; color: v
     $("listePerde").classList.remove("acik"); kaydet(); ciz(); bildir(`${sec.length} madde seçildi`);
   };
 
+  $("taslakSil").onclick = async () => {
+    if (!(await onayla("Bu tarayıcıdaki bütün görevler ve başlık silinecek. Silmek istiyor musunuz? İndirdiğiniz .samgorev dosyaları etkilenmez."))) return;
+    D = { baslik: "", gorevler: [] }; kaydet(); ciz(); bildir("Taslak temizlendi");
+  };
   $("iceAc").onclick = () => $("dosya").click();
   $("dosya").onchange = async (e) => {
     const f = e.target.files?.[0]; e.target.value = ""; if (!f) return;
