@@ -109,7 +109,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
     <span class="etiket">SAM Camera GPS</span>
     <h1>Gizlilik Politikası</h1>
     <p class="giris">SAM Camera GPS; bakım, arıza ve montaj işlerinde konum ve zaman damgalı fotoğraf çekmek, çekim listesine göre çalışmak ve saha raporu hazırlamak için tasarlanmış bir Android uygulamasıdır. Bu sayfa, uygulamanın hangi bilgileri neden kullandığını ve bu bilgilerin nerede durduğunu açıklar.</p>
-    <div class="meta"><span>Yürürlük tarihi: <b>2 Aralık 2026</b></span><span>Uygulama kimliği: <code>com.samcameragps.app</code></span><span>Sürüm: 1.0.2</span></div>
+    <div class="meta"><span>Yürürlük tarihi: <b>4 Aralık 2026</b></span><span>Uygulama kimliği: <code>com.samcameragps.app</code></span><span>Sürüm: 1.0.3</span></div>
     <div class="vurgular">
       <div><b>Hesap yok</b><small>Kayıt, giriş ya da kullanıcı profili yoktur.</small></div>
       <div><b>Sunucumuz yok</b><small>Fotoğraf, konum ve raporlarınız bize hiç gelmez.</small></div>
@@ -179,19 +179,23 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
             <tr><td>Galeri küçük resimleri</td><td>Uygulamanın önbelleği</td><td>Galeri hızlı açılsın diye tutulur; 80 MB'ı geçince kendiliğinden silinir, Ayarlar'dan da temizlenebilir</td></tr>
             <tr><td>Görevler, rozetler, çekim sayacı</td><td>Uygulamanın telefon içi alanı</td><td>İlerleme yalnızca telefondaki iş kayıtlarından hesaplanır; kimseyle karşılaştırılmaz, sıralama yoktur</td></tr>
             <tr><td>İş arşivi (istatistikler)</td><td>Uygulamanın telefon içi alanı</td><td>Her işin kısa özeti: tarih, saha adı, iş türü, fotoğraf ve bulgu sayıları. Klasörü silseniz de istatistikleriniz bozulmasın diye tutulur; fotoğraf, bulgu açıklaması, not ve konum içermez</td></tr>
+            <tr><td>Saha konum arşivi (saha haritası)</td><td>Uygulamanın telefon içi alanı</td><td>Saha adı, klasör adı, konum ve son tarih; klasörü silinen saha haritada gri kalsın diye tutulur. Haritada “Haritadan kaldır” ile silinir; uygulama kaldırılınca silinir. Fotoğraf, bulgu ve iş kaydı içermez</td></tr>
           </tbody>
         </table></div>
         <p>Bu dosyaların hiçbiri geliştiriciye gönderilmez.</p>
       </section>
 
       <section id="tr-internet"><h2><span class="no">04</span>İnternet kullanımı</h2>
-        <p>Uygulamanın tek internet kullanımı, damgadaki adres yazısı için yapılan <b>ters coğrafi kodlamadır</b>: GPS koordinatları sokak, ilçe ve şehir adına çevrilir. Bu istek telefonun kendi adres servisi (Android Geocoder, çoğu cihazda Google Play Hizmetleri) üzerinden yapılır ve içinde <b>yalnızca koordinatlar</b> bulunur; klasör adı, fotoğraf ya da başka bir bilgi gönderilmez.</p>
+        <p>Uygulamanın internet kullanımı ikidir. Birincisi damgadaki adres yazısı için yapılan <b>ters coğrafi kodlamadır</b>: GPS koordinatları sokak, ilçe ve şehir adına çevrilir. Bu istek telefonun kendi adres servisi (Android Geocoder, çoğu cihazda Google Play Hizmetleri) üzerinden yapılır ve içinde <b>yalnızca koordinatlar</b> bulunur; klasör adı, fotoğraf ya da başka bir bilgi gönderilmez.</p>
+        <p>İkincisi <b>Saha haritası</b>dır: haritayı açtığınızda harita zemini (sokaklar, yer adları) OpenFreeMap'ten indirilir. Bu isteklerde yalnızca ekranda bakılan bölgenin harita parçası (karo) numaraları bulunur; saha ya da klasör adları, bulgular, fotoğraflar ve iş kayıtları gönderilmez. Sahaların iğneleri ve bilgileri telefonda çizilir. İnternet yoksa zemin gelmez, sahalar yine görünür.</p>
         <p>“Konuma git” dediğinizde harita uygulamanıza yalnızca koordinat iletilir. Rapor sayfası (HTML) da dışarıya hiçbir istek atmaz; internetsiz açılır.</p>
       </section>
 
       <section id="tr-ucuncu"><h2><span class="no">05</span>Üçüncü taraf servisler</h2>
         <h3>Google Play Hizmetleri — konum ve adres</h3>
         <p>Konumun bulunması ve koordinatların adrese çevrilmesi telefonunuzun Google Play Hizmetleri tarafından yapılır. Bu servis Google'ın kendi gizlilik politikasına tabidir.</p>
+        <h3>OpenFreeMap — saha haritasının zemini</h3>
+        <p>Saha haritası açıkken harita zemini OpenFreeMap'in herkese açık sunucusundan (OpenStreetMap verisi) indirilir. Hesap, anahtar ya da çerez kullanılmaz; her internet isteğinde olduğu gibi sunucu telefonun IP adresini görür. Harita verisi © OpenStreetMap katkıcıları, © OpenMapTiles.</p>
         <h3>Google ML Kit — barkod okuma</h3>
         <p>Barkod ve QR kodlar telefonun içinde, ML Kit ile okunur. Kamera görüntüsü hiçbir yere gönderilmez.</p>
         <h3>Olmayanlar</h3>
@@ -248,7 +252,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
       </section>
 
       <section id="tr-degisiklik"><h2><span class="no">13</span>Değişiklikler</h2>
-        <p>Yeni özellikler eklendikçe bu politika güncellenebilir. Önemli değişikliklerde yürürlük tarihi yenilenir ve değişiklik uygulama içinde duyurulur. Geçerli sürümün yürürlük tarihi: <b>2 Aralık 2026</b>.</p>
+        <p>Yeni özellikler eklendikçe bu politika güncellenebilir. Önemli değişikliklerde yürürlük tarihi yenilenir ve değişiklik uygulama içinde duyurulur. Geçerli sürümün yürürlük tarihi: <b>4 Aralık 2026</b>.</p>
       </section>
 
       <section id="tr-iletisim"><h2><span class="no">14</span>İletişim</h2>
@@ -264,7 +268,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
     <span class="etiket">SAM Camera GPS</span>
     <h1>Privacy Policy</h1>
     <p class="giris">SAM Camera GPS is an Android app for taking location- and time-stamped photos, working through shot lists and preparing site reports for maintenance, fault and installation jobs. This page explains what information the app uses, why, and where it is kept.</p>
-    <div class="meta"><span>Effective date: <b>2 December 2026</b></span><span>App ID: <code>com.samcameragps.app</code></span><span>Version: 1.0.2</span></div>
+    <div class="meta"><span>Effective date: <b>4 December 2026</b></span><span>App ID: <code>com.samcameragps.app</code></span><span>Version: 1.0.3</span></div>
     <div class="vurgular">
       <div><b>No account</b><small>No sign-up, login or user profile.</small></div>
       <div><b>No servers</b><small>Your photos, locations and reports never reach us.</small></div>
@@ -334,19 +338,23 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
             <tr><td>Gallery thumbnails</td><td>App's cache</td><td>Kept so the gallery opens quickly; deleted automatically above 80 MB and can be cleared in Settings</td></tr>
             <tr><td>Tasks, badges, capture counter</td><td>App's private storage</td><td>Progress is calculated only from job records on the phone; never compared with anyone, no leaderboard</td></tr>
             <tr><td>Job archive (statistics)</td><td>App's private storage</td><td>A short summary of each job: date, site name, job type, photo and finding counts. Kept so your statistics stay intact even if you delete a folder; contains no photos, finding descriptions, notes or locations</td></tr>
+            <tr><td>Site location archive (site map)</td><td>App's private storage</td><td>Site name, folder name, location and last date; kept so a site whose folder was deleted stays on the map in grey. Removed with “Remove from map” on the map, or when the app is uninstalled. Contains no photos, findings or job records</td></tr>
           </tbody>
         </table></div>
         <p>None of these files are ever sent to the developer.</p>
       </section>
 
       <section id="en-internet"><h2><span class="no">04</span>Internet use</h2>
-        <p>The app's only internet use is <b>reverse geocoding</b> for the address on the stamp: GPS coordinates are turned into a street, district and city. The request goes through your phone's own address service (Android Geocoder, Google Play services on most devices) and contains <b>only the coordinates</b>; no folder name, photo or other information is sent.</p>
+        <p>The app uses the internet in two ways. The first is <b>reverse geocoding</b> for the address on the stamp: GPS coordinates are turned into a street, district and city. The request goes through your phone's own address service (Android Geocoder, Google Play services on most devices) and contains <b>only the coordinates</b>; no folder name, photo or other information is sent.</p>
+        <p>The second is the <b>Site map</b>: when you open it, the map background (streets, place names) is downloaded from OpenFreeMap. These requests contain only the tile numbers of the area on screen; no site or folder names, findings, photos or job records are sent. Site pins and details are drawn on the phone. Without internet the background doesn't load, but the sites are still shown.</p>
         <p>When you tap “Go to location”, only coordinates are passed to your map app. The web report (HTML) makes no outside requests and opens offline.</p>
       </section>
 
       <section id="en-third"><h2><span class="no">05</span>Third-party services</h2>
         <h3>Google Play services — location and address</h3>
         <p>Finding your location and turning coordinates into an address are handled by Google Play services on your phone, under Google's own privacy policy.</p>
+        <h3>OpenFreeMap — site map background</h3>
+        <p>While the site map is open, the map background is downloaded from OpenFreeMap's public server (OpenStreetMap data). No account, key or cookies are used; as with any internet request, the server sees the phone's IP address. Map data © OpenStreetMap contributors, © OpenMapTiles.</p>
         <h3>Google ML Kit — barcode scanning</h3>
         <p>Barcodes and QR codes are read on the phone with ML Kit. Camera images are never sent anywhere.</p>
         <h3>What is not included</h3>
@@ -403,7 +411,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
       </section>
 
       <section id="en-changes"><h2><span class="no">13</span>Changes</h2>
-        <p>This policy may be updated as features are added. For significant changes the effective date is renewed and the change is announced in the app. Current effective date: <b>2 December 2026</b>.</p>
+        <p>This policy may be updated as features are added. For significant changes the effective date is renewed and the change is announced in the app. Current effective date: <b>4 December 2026</b>.</p>
       </section>
 
       <section id="en-contact"><h2><span class="no">14</span>Contact</h2>
