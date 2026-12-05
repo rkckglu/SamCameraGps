@@ -109,7 +109,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
     <span class="etiket">SAM Camera GPS</span>
     <h1>Gizlilik Politikası</h1>
     <p class="giris">SAM Camera GPS; bakım, arıza ve montaj işlerinde konum ve zaman damgalı fotoğraf çekmek, çekim listesine göre çalışmak ve saha raporu hazırlamak için tasarlanmış bir Android uygulamasıdır. Bu sayfa, uygulamanın hangi bilgileri neden kullandığını ve bu bilgilerin nerede durduğunu açıklar.</p>
-    <div class="meta"><span>Yürürlük tarihi: <b>4 Aralık 2026</b></span><span>Uygulama kimliği: <code>com.samcameragps.app</code></span><span>Sürüm: 1.0.3</span></div>
+    <div class="meta"><span>Yürürlük tarihi: <b>5 Aralık 2026</b></span><span>Uygulama kimliği: <code>com.samcameragps.app</code></span><span>Sürüm: 1.0.4</span></div>
     <div class="vurgular">
       <div><b>Hesap yok</b><small>Kayıt, giriş ya da kullanıcı profili yoktur.</small></div>
       <div><b>Sunucumuz yok</b><small>Fotoğraf, konum ve raporlarınız bize hiç gelmez.</small></div>
@@ -179,7 +179,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
             <tr><td>Galeri küçük resimleri</td><td>Uygulamanın önbelleği</td><td>Galeri hızlı açılsın diye tutulur; 80 MB'ı geçince kendiliğinden silinir, Ayarlar'dan da temizlenebilir</td></tr>
             <tr><td>Görevler, rozetler, çekim sayacı</td><td>Uygulamanın telefon içi alanı</td><td>İlerleme yalnızca telefondaki iş kayıtlarından hesaplanır; kimseyle karşılaştırılmaz, sıralama yoktur</td></tr>
             <tr><td>İş arşivi (istatistikler)</td><td>Uygulamanın telefon içi alanı</td><td>Her işin kısa özeti: tarih, saha adı, iş türü, fotoğraf ve bulgu sayıları. Klasörü silseniz de istatistikleriniz bozulmasın diye tutulur; fotoğraf, bulgu açıklaması, not ve konum içermez</td></tr>
-            <tr><td>Saha konum arşivi (saha haritası)</td><td>Uygulamanın telefon içi alanı</td><td>Saha adı, klasör adı, konum ve son tarih; klasörü silinen saha haritada gri kalsın diye tutulur. Haritada “Haritadan kaldır” ile silinir; uygulama kaldırılınca silinir. Fotoğraf, bulgu ve iş kaydı içermez</td></tr>
+            <tr><td>Saha konum arşivi (saha haritası)</td><td>Uygulamanın telefon içi alanı</td><td>Yalnızca Program ayarlarında “Silinen klasörlerin konumlarını sakla” açıksa tutulur (varsayılan kapalı). Saha adı, klasör adı, konum ve son tarih; klasörü silinen saha haritada gri kalsın diye. Ayar kapatılırken silinip silinmeyeceği sorulur; haritada “Haritadan kaldır” ile ya da uygulama kaldırılınca silinir. Fotoğraf, bulgu ve iş kaydı içermez</td></tr>
           </tbody>
         </table></div>
         <p>Bu dosyaların hiçbiri geliştiriciye gönderilmez.</p>
@@ -187,7 +187,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
 
       <section id="tr-internet"><h2><span class="no">04</span>İnternet kullanımı</h2>
         <p>Uygulamanın internet kullanımı ikidir. Birincisi damgadaki adres yazısı için yapılan <b>ters coğrafi kodlamadır</b>: GPS koordinatları sokak, ilçe ve şehir adına çevrilir. Bu istek telefonun kendi adres servisi (Android Geocoder, çoğu cihazda Google Play Hizmetleri) üzerinden yapılır ve içinde <b>yalnızca koordinatlar</b> bulunur; klasör adı, fotoğraf ya da başka bir bilgi gönderilmez.</p>
-        <p>İkincisi <b>Saha haritası</b>dır: haritayı açtığınızda harita zemini (sokaklar, yer adları) OpenFreeMap'ten indirilir. Bu isteklerde yalnızca ekranda bakılan bölgenin harita parçası (karo) numaraları bulunur; saha ya da klasör adları, bulgular, fotoğraflar ve iş kayıtları gönderilmez. Sahaların iğneleri ve bilgileri telefonda çizilir. İnternet yoksa zemin gelmez, sahalar yine görünür.</p>
+        <p>İkincisi <b>Saha haritası</b>dır (isteğe bağlı; varsayılan kapalı, Program ayarlarından açılır): haritayı açtığınızda harita zemini (sokaklar, yer adları) OpenFreeMap'ten indirilir. Bu isteklerde yalnızca ekranda bakılan bölgenin harita parçası (karo) numaraları bulunur; saha ya da klasör adları, bulgular, fotoğraflar ve iş kayıtları gönderilmez. Sahaların iğneleri ve bilgileri telefonda çizilir. İnternet yoksa zemin gelmez, sahalar yine görünür.</p>
         <p>“Konuma git” dediğinizde harita uygulamanıza yalnızca koordinat iletilir. Rapor sayfası (HTML) da dışarıya hiçbir istek atmaz; internetsiz açılır.</p>
       </section>
 
@@ -268,7 +268,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
     <span class="etiket">SAM Camera GPS</span>
     <h1>Privacy Policy</h1>
     <p class="giris">SAM Camera GPS is an Android app for taking location- and time-stamped photos, working through shot lists and preparing site reports for maintenance, fault and installation jobs. This page explains what information the app uses, why, and where it is kept.</p>
-    <div class="meta"><span>Effective date: <b>4 December 2026</b></span><span>App ID: <code>com.samcameragps.app</code></span><span>Version: 1.0.3</span></div>
+    <div class="meta"><span>Effective date: <b>5 December 2026</b></span><span>App ID: <code>com.samcameragps.app</code></span><span>Version: 1.0.4</span></div>
     <div class="vurgular">
       <div><b>No account</b><small>No sign-up, login or user profile.</small></div>
       <div><b>No servers</b><small>Your photos, locations and reports never reach us.</small></div>
@@ -338,7 +338,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
             <tr><td>Gallery thumbnails</td><td>App's cache</td><td>Kept so the gallery opens quickly; deleted automatically above 80 MB and can be cleared in Settings</td></tr>
             <tr><td>Tasks, badges, capture counter</td><td>App's private storage</td><td>Progress is calculated only from job records on the phone; never compared with anyone, no leaderboard</td></tr>
             <tr><td>Job archive (statistics)</td><td>App's private storage</td><td>A short summary of each job: date, site name, job type, photo and finding counts. Kept so your statistics stay intact even if you delete a folder; contains no photos, finding descriptions, notes or locations</td></tr>
-            <tr><td>Site location archive (site map)</td><td>App's private storage</td><td>Site name, folder name, location and last date; kept so a site whose folder was deleted stays on the map in grey. Removed with “Remove from map” on the map, or when the app is uninstalled. Contains no photos, findings or job records</td></tr>
+            <tr><td>Site location archive (site map)</td><td>App's private storage</td><td>Kept only if “Keep locations of deleted folders” is on in App settings (off by default). Site name, folder name, location and last date, so a site whose folder was deleted stays on the map in grey. When the setting is turned off you are asked whether to delete it; also removed with “Remove from map” or when the app is uninstalled. Contains no photos, findings or job records</td></tr>
           </tbody>
         </table></div>
         <p>None of these files are ever sent to the developer.</p>
@@ -346,7 +346,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
 
       <section id="en-internet"><h2><span class="no">04</span>Internet use</h2>
         <p>The app uses the internet in two ways. The first is <b>reverse geocoding</b> for the address on the stamp: GPS coordinates are turned into a street, district and city. The request goes through your phone's own address service (Android Geocoder, Google Play services on most devices) and contains <b>only the coordinates</b>; no folder name, photo or other information is sent.</p>
-        <p>The second is the <b>Site map</b>: when you open it, the map background (streets, place names) is downloaded from OpenFreeMap. These requests contain only the tile numbers of the area on screen; no site or folder names, findings, photos or job records are sent. Site pins and details are drawn on the phone. Without internet the background doesn't load, but the sites are still shown.</p>
+        <p>The second is the <b>Site map</b> (optional; off by default, turned on in App settings): when you open it, the map background (streets, place names) is downloaded from OpenFreeMap. These requests contain only the tile numbers of the area on screen; no site or folder names, findings, photos or job records are sent. Site pins and details are drawn on the phone. Without internet the background doesn't load, but the sites are still shown.</p>
         <p>When you tap “Go to location”, only coordinates are passed to your map app. The web report (HTML) makes no outside requests and opens offline.</p>
       </section>
 
