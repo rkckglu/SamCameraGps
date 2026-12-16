@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<!-- SAM Camera GPS yonetici araci (herkese acik kopya). Hicbir veri gonderilmez; her sey bu tarayicida kalir. Kaynak: araclar/cekim-listesi.html -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Çekim Listesi Hazırlayıcı</title>
 <style>
@@ -992,7 +992,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     const m = disaMetni(kapsam(), fotolu);
     const claude = window.claude;
     if (claude && typeof claude.use === "function") {
-      // Yayinlanmis sayfa: dosya indirme izni ile (.samliste uzantisina izin yok; .json uygulamada da acilir).
+    
       try {
         const dl = await claude.use("downloads");
         if (!dl) { bildir("Bu görünümde indirme yok; Kopyala'yı kullan"); return; }
@@ -1000,14 +1000,14 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
       } catch (e) { if (e && e.code !== "declined") bildir("İndirilemedi; Kopyala'yı kullan"); }
       return;
     }
-    // Bilgisayarda dogrudan acilan dosya: .samliste olarak indir.
+   
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([m], { type: "application/octet-stream" }));
     a.download = dosyaAdi() + ".samliste"; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); bildir("Dosya indirildi");
   };
 
-  // ---------- Ice aktarma ----------
+ 
   function iceAl(metin) {
     let d; try { d = JSON.parse(metin); } catch { bildir("Metin okunamadı: SAM Camera GPS listesi değil"); return false; }
     const ham = d && d.tur === DOSYA_TURU ? d.kategoriler : d && d.tur === "samcamera.cekimListesi" ? d.listeler : null;
@@ -1060,7 +1060,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
       if (i >= 0) { D.tipler[i] = yeni; guncellenen++; } else { D.tipler.push(yeni); eklenen++; }
     }
     if (!eklenen && !guncellenen) { bildir("İçinde saha tipi yok"); return false; }
-    // Ilk acilistaki ornek dokunulmadan kaldiysa at.
+  
     kaydet(); cizHepsi(); bildir(`${eklenen} eklendi, ${guncellenen} güncellendi`); return true;
   }
   $("iceAc").onclick = () => { $("iceMetin").value = ""; ac("icePerde"); };
@@ -1077,8 +1077,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (!f) return; e.preventDefault(); dosyaOku(f);
   });
 
-  // ---------- Tema, kisayollar ----------
-  // Varsayilan gunduz modu; koyu yalnizca dugmeyle (secim bu tarayicida hatirlanir).
+ 
   try { if (localStorage.getItem("samgps.tema") === "koyu") document.documentElement.dataset.tema = "koyu"; } catch {}
   $("tema").onclick = () => {
     const yeni = document.documentElement.dataset.tema === "koyu" ? "acik" : "koyu";
