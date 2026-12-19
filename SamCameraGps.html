@@ -109,7 +109,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
     <span class="etiket">SAM Camera GPS</span>
     <h1>Gizlilik Politikası</h1>
     <p class="giris">SAM Camera GPS; bakım, arıza ve montaj işlerinde konum ve zaman damgalı fotoğraf çekmek, çekim listesine göre çalışmak ve saha raporu hazırlamak için tasarlanmış bir Android uygulamasıdır. Bu sayfa, uygulamanın hangi bilgileri neden kullandığını ve bu bilgilerin nerede durduğunu açıklar.</p>
-    <div class="meta"><span>Yürürlük tarihi: <b>16 Aralık 2026</b></span><span>Uygulama kimliği: <code>com.samcameragps.app</code></span><span>Sürüm: 1.0.6</span></div>
+    <div class="meta"><span>Yürürlük tarihi: <b>17 Aralık 2026</b></span><span>Uygulama kimliği: <code>com.samcameragps.app</code></span><span>Sürüm: 1.0.7</span></div>
     <div class="vurgular">
       <div><b>Hesap yok</b><small>Kayıt, giriş ya da kullanıcı profili yoktur.</small></div>
       <div><b>Sunucumuz yok</b><small>Fotoğraf, konum ve raporlarınız bize hiç gelmez.</small></div>
@@ -166,10 +166,9 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
         <p style="margin-top:14px"><b>Diğer teknik izinler.</b> Google Play'in izin listesinde aşağıdakiler de görünür. Bunlar kullanıcıya sorulmayan, uygulamanın ve kullandığı Android/Expo kütüphanelerinin çalışması için gereken izinlerdir; hiçbiri veri toplamaz ve dışarı göndermez:</p>
         <ul style="margin:8px 0 0 18px;line-height:1.6">
           <li><b>Ağ erişimi, ağ ve kablosuz bağlantı durumu:</b> damgadaki adresi bulmak ve isteğe bağlı saha haritasının zeminini yüklemek; internet olmadığında bunları denememek için bağlantının var olup olmadığına bakılır. Ağ adı, kablosuz ağ listesi ya da konum için Wi-Fi taraması yapılmaz.</li>
-          <li><b>Depolama (eski Android sürümleri):</b> Android 9 ve öncesinde galeriden fotoğraf seçebilmek için kütüphanelerin istediği eski izin. Güncel Android sürümlerinde kullanılmaz; kayıtlar sizin seçtiğiniz klasöre klasör erişimi ile yazılır.</li>
+          <li><b>Depolama (eski Android sürümleri):</b> yalnızca Android 12 ve öncesinde görünen, dosya ve galeri kütüphanelerinin bildirdiği eski izin; başka uygulamalardan gönderilen liste ve yedek dosyalarını açabilmek için tutulur. Uygulama bu izni sormaz; kayıtlar sizin seçtiğiniz klasöre klasör erişimi ile yazılır.</li>
           <li><b>Titreşim:</b> deklanşöre ve düğmelere basınca kısa dokunsal geri bildirim.</li>
           <li><b>Uyku modunu engelleme:</b> çekim ve rapor hazırlanırken ekranın kararmaması.</li>
-          <li><b>Diğer uygulamaların üzerinde görüntüleme:</b> uygulama altyapısından (React Native/Expo) gelir; uygulama başka uygulamaların üzerinde pencere açmaz ve bu özelliği kullanmaz.</li>
           <li><b>Google Play lisans denetimi:</b> uygulamanın Google Play'den yüklendiğini doğrulayan standart Play bileşeni; kişisel veri içermez.</li>
         </ul>
       </section>
@@ -277,7 +276,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
     <span class="etiket">SAM Camera GPS</span>
     <h1>Privacy Policy</h1>
     <p class="giris">SAM Camera GPS is an Android app for taking location- and time-stamped photos, working through shot lists and preparing site reports for maintenance, fault and installation jobs. This page explains what information the app uses, why, and where it is kept.</p>
-    <div class="meta"><span>Effective date: <b>16 December 2026</b></span><span>App ID: <code>com.samcameragps.app</code></span><span>Version: 1.0.6</span></div>
+    <div class="meta"><span>Effective date: <b>17 December 2026</b></span><span>App ID: <code>com.samcameragps.app</code></span><span>Version: 1.0.7</span></div>
     <div class="vurgular">
       <div><b>No account</b><small>No sign-up, login or user profile.</small></div>
       <div><b>No servers</b><small>Your photos, locations and reports never reach us.</small></div>
@@ -334,10 +333,9 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
         <p style="margin-top:14px"><b>Other technical permissions.</b> Google Play's permission list also shows the following. They are not asked from the user; the app and the Android/Expo libraries it uses need them to work. None of them collects or sends data:</p>
         <ul style="margin:8px 0 0 18px;line-height:1.6">
           <li><b>Network access, network and Wi-Fi state:</b> to look up the address for the stamp and load the optional site map; the app checks whether a connection exists so it does not try when offline. No network names, Wi-Fi lists or Wi-Fi scanning for location.</li>
-          <li><b>Storage (older Android versions):</b> a legacy permission libraries request so you can pick photos from the gallery on Android 9 and earlier. Not used on current Android; records are written to the folder you choose through folder access.</li>
+          <li><b>Storage (older Android versions):</b> a legacy permission declared by the file and gallery libraries, shown only on Android 12 and earlier; kept so list and backup files sent from other apps can be opened. The app never asks for it; records are written to the folder you choose through folder access.</li>
           <li><b>Vibration:</b> short haptic feedback for the shutter and buttons.</li>
           <li><b>Prevent sleep:</b> keeps the screen on while shooting and preparing reports.</li>
-          <li><b>Display over other apps:</b> comes from the app framework (React Native/Expo); the app never draws over other apps and does not use this feature.</li>
           <li><b>Google Play license check:</b> the standard Play component that confirms the app was installed from Google Play; no personal data.</li>
         </ul>
       </section>
