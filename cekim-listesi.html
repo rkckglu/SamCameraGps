@@ -108,6 +108,15 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
 .saha-bas { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .saha-bas b { font-size: 14px; }
 .saha-bas span { font-size: 12.5px; color: var(--solgun); }
+/* Rapor sifresi */
+.sifre-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sifre-form input { flex: 1 1 180px; min-width: 0; border: 1px solid var(--cizgi); border-radius: 9px; padding: 8px 10px; font: inherit; background: var(--yuzey); color: var(--metin); }
+.sifre-durum { font-size: 13px; }
+.sifre-durum b { font-family: ui-monospace, monospace; }
+.sifre-not { font-size: 12px; color: var(--solgun); }
+#tumSifre { min-width: 0; overflow: hidden; }
+#tumSifre .sifre-form input { flex: 1 1 100%; width: 100%; box-sizing: border-box; }
+#tumSifre .sifre-form .kucuk { flex: 1 1 auto; justify-content: center; }
 .ssatir { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
 .ssatir .no { padding-top: 0; }
 .ssatir .sturler { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12px; color: var(--solgun); }
@@ -227,6 +236,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
 
 <main>
   <aside class="panel" aria-label="Saha tipleri">
+    <div class="saha" id="tumSifre" aria-label="Tüm saha tipleri için rapor şifresi" style="margin-bottom:12px"></div>
     <div class="bas">Saha tipleri</div>
     <div class="tipler" id="tipler"></div>
     <button class="kb" id="tipEkle">＋ Yeni saha tipi</button>
@@ -243,6 +253,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     <div class="ozet" id="ozet"></div>
 
     <div class="saha" id="saha" aria-label="Saha bilgileri"></div>
+    <div class="saha" id="raporSifre" aria-label="Rapor şifresi"></div>
     <div class="liste" id="liste"></div>
     <div class="ekle-alt">
       <button class="kb" id="maddeEkle">＋ Madde ekle</button>
@@ -413,7 +424,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     $("tipler").innerHTML = D.tipler.map((t, i) =>
       `<div class="tipsatir${i === D.secili ? " secili" : ""}" data-i="${i}">
         <span class="tut" draggable="true" title="Sürükle">⋮⋮</span>
-        <button class="tip${i === D.secili ? " secili" : ""}" data-i="${i}" title="Alt+↑ ↓ ile taşı"><span class="ad">${kac(t.ad || "ADSIZ")}</span><span class="turn">${tipTurleri(t).map((id) => { const x = D.turler.find((y) => y.id === id); return `<i style="background:${x.renk}" title="${kac(x.ad)}"></i>`; }).join("")}</span><span class="say">${t.adimlar.length}</span></button>
+        <button class="tip${i === D.secili ? " secili" : ""}" data-i="${i}" title="Alt+↑ ↓ ile taşı"><span class="ad">${t.raporSifresi ? '<span title="Rapor şifresi var">🔒 </span>' : ""}${kac(t.ad || "ADSIZ")}</span><span class="turn">${tipTurleri(t).map((id) => { const x = D.turler.find((y) => y.id === id); return `<i style="background:${x.renk}" title="${kac(x.ad)}"></i>`; }).join("")}</span><span class="say">${t.adimlar.length}</span></button>
         <span class="tipok"><button class="ib" data-y="-1" title="Yukarı" ${i === 0 ? "disabled" : ""}>${IKON.yukari}</button><button class="ib" data-y="1" title="Aşağı" ${i === n - 1 ? "disabled" : ""}>${IKON.asagi}</button></span>
       </div>`).join("");
   }
@@ -465,7 +476,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     const adimlar = k.adimlar.map((a) => { const n = { ...a, id: yeniAdimId() + rast() }; harita[a.id] = n.id; return n; });
     adimlar.forEach((a) => { a.hayirAtla = a.hayirAtla.map((x) => harita[x]).filter(Boolean); a.evetAtla = a.evetAtla.map((x) => harita[x]).filter(Boolean); });
     const sahaSorulari = (k.sahaSorulari || []).map((q) => ({ ...q, id: "saha_" + Date.now() + "_" + rast() + rast() }));
-    D.tipler.splice(D.secili + 1, 0, { id: yeniKatId(), ad: (k.ad + " KOPYA").slice(0, S.KAT), adimlar, sahaSorulari, isTurleri: [...tipTurleri(k)] });
+    D.tipler.splice(D.secili + 1, 0, { id: yeniKatId(), ad: (k.ad + " KOPYA").slice(0, S.KAT), adimlar, sahaSorulari, isTurleri: [...tipTurleri(k)], ...(k.raporSifresi ? { raporSifresi: { ...k.raporSifresi } } : {}) });
     D.secili += 1; kaydet(); cizHepsi(); bildir("Kopyası oluşturuldu");
   };
   $("tipSil").onclick = async () => {
@@ -716,7 +727,104 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     kaydet(); cizTurler(); cizTipler();
   });
 
-  function cizHepsi() { cizTipler(); $("tipAd").value = tip().ad; cizTurler(); cizSaha(); cizListe(); }
+  function cizHepsi() { cizTipler(); $("tipAd").value = tip().ad; cizTurler(); cizSaha(); cizSifre(); cizTumSifre(); cizListe(); }
+
+  // ---------- Rapor sifresi (SAM Camera GPS 1.0.7) ----------
+  // Sifrenin kendisi listeye YAZILMAZ: yalniz anahtar kimligi + tuz + iz (PBKDF2-HMAC-SHA256). Telefon listeyi
+  // alirken sifreyi bir kez sorar, izle dogrular. Ayni sifre baska listede de verilirse ayni kimlik kullanilir.
+  const SIFRE_TUR = 150000, SIFRE_EN_AZ = 8, SIFRE_KAYIT = "samgps-rapor-sifreleri";
+  const b64 = (u8) => { let s = ""; for (const x of u8) s += String.fromCharCode(x); return btoa(s); };
+  const b64Coz = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  async function sifreIzi(sifre, tuz, tur) {
+    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(sifre), "PBKDF2", false, ["deriveBits"]);
+    const bit = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64Coz(tuz), iterations: tur }, k, 256);
+    return b64(new Uint8Array(bit));
+  }
+  function kimlikUret() { const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; return "K-" + [...crypto.getRandomValues(new Uint8Array(6))].map((x) => ABC[x % 32]).join(""); }
+  const sifreMetaGecerli = (m) => m && /^K-[A-Z0-9]{4,16}$/.test(m.kimlik) && typeof m.tuz === "string" && typeof m.iz === "string";
+  function bilinenSifreler() {
+    const l = []; const ekle = (m) => { if (sifreMetaGecerli(m) && !l.some((x) => x.kimlik === m.kimlik)) l.push(m); };
+    D.tipler.forEach((k) => ekle(k.raporSifresi));
+    try { (JSON.parse(localStorage.getItem(SIFRE_KAYIT) || "[]") || []).forEach(ekle); } catch {}
+    return l;
+  }
+  let sifreFormAcik = false;
+  function cizSifre() {
+    const m = tip().raporSifresi;
+    const bas = `<div class="saha-bas"><b>Rapor şifresi</b><span>Bu listeyle yapılan işlerin raporları telefonda şifreli ZIP olarak gönderilir (AES-256). Şifreyi listeyi alacak kişilere ayrıca söyleyin.</span></div>`;
+    const not = `<div class="sifre-not">Şifre listeye yazılmaz; yalnızca doğrulama izi yazılır. Unutulursa raporlar açılamaz, bir yere not edin. Masaüstü programı ilk raporda şifreyi bir kez sorar.</div>`;
+    const form = `<div class="sifre-form"><input type="password" id="sifreA" placeholder="Şifre (en az ${SIFRE_EN_AZ} karakter)" autocomplete="new-password"><input type="password" id="sifreB" placeholder="Şifre (tekrar)" autocomplete="new-password"><button class="kucuk" data-a="sifreKaydet">Kaydet</button><button class="kucuk" data-a="sifreVazgec">Vazgeç</button></div>`;
+    if (m && !sifreFormAcik) {
+      $("raporSifre").innerHTML = bas + `<div class="sifre-durum">🔒 Şifre var · anahtar <b>${kac(m.kimlik)}</b></div><div class="sifre-form"><button class="kucuk" data-a="sifreDegistir">Şifreyi değiştir</button><button class="kucuk tehlike" data-a="sifreKaldir">Şifreyi kaldır</button></div>` + not;
+    } else if (sifreFormAcik) {
+      $("raporSifre").innerHTML = bas + form + not;
+      requestAnimationFrame(() => $("sifreA") && $("sifreA").focus());
+    } else {
+      $("raporSifre").innerHTML = bas + `<div class="sifre-durum">Şifre yok · raporlar şifresiz gider</div><button class="kb" data-a="sifreVer">🔒 Rapor şifresi ver</button>`;
+    }
+  }
+  $("raporSifre").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target.id === "sifreA" || e.target.id === "sifreB")) { e.preventDefault(); $("raporSifre").querySelector('[data-a="sifreKaydet"]').click(); } });
+  $("raporSifre").addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return; const ne = b.dataset.a;
+    if (ne === "sifreVer" || ne === "sifreDegistir") { sifreFormAcik = true; cizSifre(); return; }
+    if (ne === "sifreVazgec") { sifreFormAcik = false; cizSifre(); return; }
+    if (ne === "sifreKaldir") { if (!(await onayla("Bu listenin rapor şifresi kaldırılacak; raporlar şifresiz gönderilir. Listeyi telefona yeniden göndermeniz gerekir."))) return; delete tip().raporSifresi; kaydet(); cizTipler(); cizSifre(); cizTumSifre(); bildir("Şifre kaldırıldı"); return; }
+    if (ne === "sifreKaydet") {
+      const a = $("sifreA").value, c = $("sifreB").value; const hata = sifreKurali(a, c);
+      if (hata) { bildir(hata); return; }
+      b.disabled = true;
+      try {
+        const meta = await sifreMetaOlustur(a);
+        tip().raporSifresi = meta;
+        sifreFormAcik = false; kaydet(); cizTipler(); cizSifre(); cizTumSifre(); bildir("Rapor şifresi verildi · " + meta.kimlik);
+      } catch { bildir("Şifre hesaplanamadı"); } finally { b.disabled = false; }
+    }
+  });
+  // Ayni sifre daha once verildiyse ayni anahtar kimligi (masaustu tek sifreyle hepsini acar).
+  async function sifreMetaOlustur(a) {
+    let meta = null;
+    for (const x of bilinenSifreler()) if ((await sifreIzi(a, x.tuz, x.tur || SIFRE_TUR)) === x.iz) { meta = { kimlik: x.kimlik, tuz: x.tuz, iz: x.iz, tur: x.tur || SIFRE_TUR }; break; }
+    if (!meta) { const tuz = b64(crypto.getRandomValues(new Uint8Array(16))); meta = { kimlik: kimlikUret(), tuz, iz: await sifreIzi(a, tuz, SIFRE_TUR), tur: SIFRE_TUR }; }
+    try { const l = JSON.parse(localStorage.getItem(SIFRE_KAYIT) || "[]") || []; if (!l.some((x) => x.kimlik === meta.kimlik)) { l.push(meta); localStorage.setItem(SIFRE_KAYIT, JSON.stringify(l.slice(-50))); } } catch {}
+    return meta;
+  }
+  const sifreKurali = (a, c) => (a.length < SIFRE_EN_AZ || a.trim() !== a ? `Şifre en az ${SIFRE_EN_AZ} karakter olmalı, başında/sonunda boşluk olmamalı` : a !== c ? "Şifreler aynı değil" : !window.crypto || !crypto.subtle ? "Bu tarayıcı şifrelemeyi desteklemiyor" : "");
+
+  // ---------- Tum saha tipleri icin tek rapor sifresi (yukarida) ----------
+  let tumFormAcik = false;
+  function cizTumSifre() {
+    const n = D.tipler.length, var_ = D.tipler.filter((k) => k.raporSifresi).length;
+    const kimlikler = [...new Set(D.tipler.filter((k) => k.raporSifresi).map((k) => k.raporSifresi.kimlik))];
+    const durum = !var_ ? "Hiçbir saha tipinde şifre yok" : var_ === n && kimlikler.length === 1 ? `Hepsinde aynı şifre · <b>${kac(kimlikler[0])}</b>` : `${var_}/${n} saha tipinde şifre var${kimlikler.length > 1 ? ` (${kimlikler.length} farklı şifre)` : ""}`;
+    const bas = `<div class="saha-bas"><b>🔒 Rapor şifresi (tümü)</b></div><div class="sifre-durum">${durum}</div>`;
+    if (tumFormAcik) {
+      $("tumSifre").innerHTML = bas + `<div class="sifre-form"><input type="password" id="tumA" placeholder="Şifre (en az ${SIFRE_EN_AZ})" autocomplete="new-password"><input type="password" id="tumB" placeholder="Şifre (tekrar)" autocomplete="new-password"></div><div class="sifre-form"><button class="kucuk" data-a="tumKaydet">Hepsine uygula</button><button class="kucuk" data-a="tumVazgec">Vazgeç</button></div><div class="sifre-not">Bütün saha tiplerine aynı şifre verilir; tek tek verilmiş şifrelerin yerine geçer.</div>`;
+      requestAnimationFrame(() => $("tumA") && $("tumA").focus());
+    } else {
+      $("tumSifre").innerHTML = bas + `<div class="sifre-form"><button class="kucuk" data-a="tumVer">Hepsine şifre ver</button>${var_ ? '<button class="kucuk tehlike" data-a="tumKaldir">Hepsinden kaldır</button>' : ""}</div>`;
+    }
+  }
+  $("tumSifre").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target.id === "tumA" || e.target.id === "tumB")) { e.preventDefault(); $("tumSifre").querySelector('[data-a="tumKaydet"]').click(); } });
+  $("tumSifre").addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return; const ne = b.dataset.a;
+    if (ne === "tumVer") { tumFormAcik = true; cizTumSifre(); return; }
+    if (ne === "tumVazgec") { tumFormAcik = false; cizTumSifre(); return; }
+    if (ne === "tumKaldir") {
+      if (!(await onayla("Bütün saha tiplerinin rapor şifresi kaldırılacak; raporlar şifresiz gönderilir. Listeleri telefona yeniden göndermeniz gerekir."))) return;
+      D.tipler.forEach((k) => delete k.raporSifresi); kaydet(); cizTipler(); cizSifre(); cizTumSifre(); bildir("Şifreler kaldırıldı"); return;
+    }
+    if (ne === "tumKaydet") {
+      const a = $("tumA").value, c = $("tumB").value; const hata = sifreKurali(a, c);
+      if (hata) { bildir(hata); return; }
+      if (D.tipler.some((k) => k.raporSifresi) && !(await onayla(`Bütün saha tiplerine (${D.tipler.length}) bu şifre verilecek; tek tek verilmiş şifrelerin yerine geçer.`))) return;
+      b.disabled = true;
+      try {
+        const meta = await sifreMetaOlustur(a);
+        D.tipler.forEach((k) => { k.raporSifresi = { ...meta }; });
+        tumFormAcik = false; kaydet(); cizTipler(); cizSifre(); cizTumSifre(); bildir(`${D.tipler.length} saha tipine şifre verildi · ${meta.kimlik}`);
+      } catch { bildir("Şifre hesaplanamadı"); } finally { b.disabled = false; }
+    }
+  });
 
   function odakla(i, sinif = "madde") {
     requestAnimationFrame(() => { const el = document.querySelector(`.satir[data-i="${i}"] .${sinif}`); if (el) { el.focus(); el.setSelectionRange?.(el.value.length, el.value.length); el.scrollIntoView({ block: "nearest" }); } });
@@ -956,7 +1064,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
         const tl = (q.isTurleri || []).filter((x) => tipTurleri(k).includes(x));
         return { id: q.id, soru: q.soru.trim().slice(0, SAHA_SORU), zorunlu: true, ...(tl.length && tl.length < tipTurleri(k).length ? { isTurleri: tl } : {}) };
       });
-      return { id: k.id, ad: buyuk(k.ad.trim() || "ADSIZ").slice(0, S.KAT), adimlar: ad, ...(saha.length ? { sahaSorulari: saha } : {}), isTurleri: tipTurleri(k) };
+      return { id: k.id, ad: buyuk(k.ad.trim() || "ADSIZ").slice(0, S.KAT), adimlar: ad, ...(saha.length ? { sahaSorulari: saha } : {}), isTurleri: tipTurleri(k), ...(sifreMetaGecerli(k.raporSifresi) ? { raporSifresi: { kimlik: k.raporSifresi.kimlik, tuz: k.raporSifresi.tuz, iz: k.raporSifresi.iz, tur: k.raporSifresi.tur || SIFRE_TUR } } : {}) };
     });
     // Kullanilan is turlerinin tanimlari: telefonda yoksa olusur (ayni ad varsa onunla eslesir).
     const kullanilan = new Set(kategoriler.flatMap((k) => k.isTurleri));
@@ -992,7 +1100,7 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     const m = disaMetni(kapsam(), fotolu);
     const claude = window.claude;
     if (claude && typeof claude.use === "function") {
-    
+      // Yayinlanmis sayfa: dosya indirme izni ile (.samliste uzantisina izin yok; .json uygulamada da acilir).
       try {
         const dl = await claude.use("downloads");
         if (!dl) { bildir("Bu görünümde indirme yok; Kopyala'yı kullan"); return; }
@@ -1000,14 +1108,14 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
       } catch (e) { if (e && e.code !== "declined") bildir("İndirilemedi; Kopyala'yı kullan"); }
       return;
     }
-   
+    // Bilgisayarda dogrudan acilan dosya: .samliste olarak indir.
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([m], { type: "application/octet-stream" }));
     a.download = dosyaAdi() + ".samliste"; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000); bildir("Dosya indirildi");
   };
 
- 
+  // ---------- Ice aktarma ----------
   function iceAl(metin) {
     let d; try { d = JSON.parse(metin); } catch { bildir("Metin okunamadı: SAM Camera GPS listesi değil"); return false; }
     const ham = d && d.tur === DOSYA_TURU ? d.kategoriler : d && d.tur === "samcamera.cekimListesi" ? d.listeler : null;
@@ -1056,11 +1164,12 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
       const yeni = { id: typeof k.id === "string" && KIM.test(k.id) ? k.id : yeniKatId(), ad: buyuk(k.ad.trim()).slice(0, S.KAT), adimlar: adimlar.length ? adimlar : [yeniAdim()], sahaSorulari };
       const turl = (Array.isArray(k.isTurleri) ? k.isTurleri : []).filter((x) => typeof x === "string").map((x) => esle[x] || x).filter((x, j, l) => D.turler.some((y) => y.id === x) && l.indexOf(x) === j);
       if (turl.length) yeni.isTurleri = turl;
+      if (sifreMetaGecerli(k.raporSifresi)) yeni.raporSifresi = { kimlik: k.raporSifresi.kimlik, tuz: k.raporSifresi.tuz, iz: k.raporSifresi.iz, tur: Number.isInteger(k.raporSifresi.tur) ? k.raporSifresi.tur : SIFRE_TUR };
       const i = D.tipler.findIndex((x) => x.id === yeni.id);
       if (i >= 0) { D.tipler[i] = yeni; guncellenen++; } else { D.tipler.push(yeni); eklenen++; }
     }
     if (!eklenen && !guncellenen) { bildir("İçinde saha tipi yok"); return false; }
-  
+    // Ilk acilistaki ornek dokunulmadan kaldiysa at.
     kaydet(); cizHepsi(); bildir(`${eklenen} eklendi, ${guncellenen} güncellendi`); return true;
   }
   $("iceAc").onclick = () => { $("iceMetin").value = ""; ac("icePerde"); };
@@ -1077,7 +1186,8 @@ section.panel { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0;
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (!f) return; e.preventDefault(); dosyaOku(f);
   });
 
- 
+  // ---------- Tema, kisayollar ----------
+  // Varsayilan gunduz modu; koyu yalnizca dugmeyle (secim bu tarayicida hatirlanir).
   try { if (localStorage.getItem("samgps.tema") === "koyu") document.documentElement.dataset.tema = "koyu"; } catch {}
   $("tema").onclick = () => {
     const yeni = document.documentElement.dataset.tema === "koyu" ? "acik" : "koyu";
