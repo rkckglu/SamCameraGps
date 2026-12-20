@@ -109,7 +109,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
     <span class="etiket">SAM Camera GPS</span>
     <h1>Gizlilik Politikası</h1>
     <p class="giris">SAM Camera GPS; bakım, arıza ve montaj işlerinde konum ve zaman damgalı fotoğraf çekmek, çekim listesine göre çalışmak ve saha raporu hazırlamak için tasarlanmış bir Android uygulamasıdır. Bu sayfa, uygulamanın hangi bilgileri neden kullandığını ve bu bilgilerin nerede durduğunu açıklar.</p>
-    <div class="meta"><span>Yürürlük tarihi: <b>17 Aralık 2026</b></span><span>Uygulama kimliği: <code>com.samcameragps.app</code></span><span>Sürüm: 1.0.7</span></div>
+    <div class="meta"><span>Yürürlük tarihi: <b>20 Aralık 2026</b></span><span>Uygulama kimliği: <code>com.samcameragps.app</code></span><span>Sürüm: 1.0.9</span></div>
     <div class="vurgular">
       <div><b>Hesap yok</b><small>Kayıt, giriş ya da kullanıcı profili yoktur.</small></div>
       <div><b>Sunucumuz yok</b><small>Fotoğraf, konum ve raporlarınız bize hiç gelmez.</small></div>
@@ -144,7 +144,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
         <ul>
           <li>Uygulama tamamen telefonunuzda çalışır. Fotoğraf, video ve raporlar yalnızca sizin seçtiğiniz klasöre kaydedilir.</li>
           <li>Geliştiricinin bir sunucusu yoktur; hiçbir veri geliştiriciye gönderilmez.</li>
-          <li>İnternet yalnızca damgadaki adresi bulmak için kullanılır ve bu istekte sadece koordinatlar gider. İnternet yoksa uygulama yine çalışır, damgada adres yerine koordinat görünür.</li>
+          <li>İnternet yalnızca damgadaki adresi bulmak (yalnızca koordinatlar gider) ve isteğe bağlı saha haritasının zeminini indirmek için kullanılır. İnternet yoksa uygulama yine çalışır, damgada adres yerine koordinat görünür.</li>
           <li>Reklam yoktur, uygulama içi satın alma yoktur, kullanım takibi yapılmaz.</li>
           <li>Görevler, rozetler ve istatistikler yalnızca telefonda hesaplanır; kimseyle karşılaştırılmaz, hiçbir yere gönderilmez.</li>
         </ul>
@@ -156,7 +156,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
           <thead><tr><th>İzin</th><th>Ne için</th><th>Veri nereye gider</th></tr></thead>
           <tbody>
             <tr><td>Kamera</td><td>Fotoğraf ve video çekmek, barkod/QR okumak</td><td><span class="cip cihaz">Telefonda kalır</span></td></tr>
-            <tr><td>Konum</td><td>Damgaya koordinat, adres, rakım ve yön yazmak; klasöre saha konumunu kaydetmek; yakındaki sahaları ve “Sahada mısın?” sorusunu göstermek</td><td><span class="cip cihaz">Telefonda kalır</span> · adres için yalnız koordinat <span class="cip google">Google'a gider</span></td></tr>
+            <tr><td>Konum</td><td>Damgaya koordinat, adres, rakım ve yön yazmak; klasöre saha konumunu kaydetmek; yakındaki sahaları, “Sahada mısın?” sorusunu, yakındaki yarım kalmış işleri ve saha haritasında konumunuzu göstermek</td><td><span class="cip cihaz">Telefonda kalır</span> · adres için yalnız koordinat <span class="cip google">Google'a gider</span></td></tr>
             <tr><td>Mikrofon</td><td>Yalnızca video kaydında ses almak (ilk video çekiminde istenir)</td><td><span class="cip cihaz">Telefonda kalır</span></td></tr>
             <tr><td>Klasör erişimi</td><td>Fotoğrafları, iş kayıtlarını ve raporları sizin seçtiğiniz kayıt klasörüne yazmak</td><td><span class="cip cihaz">Telefonda kalır</span></td></tr>
             <tr><td>Fotoğraf seçici</td><td>Galeriden sizin seçtiğiniz fotoğrafları bir maddeye eklemek (izin gerekmez; yalnızca seçtikleriniz okunur)</td><td><span class="cip cihaz">Telefonda kalır</span></td></tr>
@@ -179,11 +179,11 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
           <thead><tr><th>Veri</th><th>Nerede</th><th>Not</th></tr></thead>
           <tbody>
             <tr><td>Fotoğraf ve videolar</td><td>Kayıt klasörü (saha klasörleri; BCO fotoğrafları iş klasöründeki <code>BCO</code>, envanter seri / kablo fotoğrafları <code>ENVANTER</code> alt klasöründe)</td><td>Damga ve dosya adı ayarlarınıza göre. Fotoğraf dosyasının içine çekim konumu ve zamanı da (EXIF) yazılır</td></tr>
-            <tr><td>İş kaydı</td><td>İlgili saha klasöründe gizli <code>.bakim</code> dosyası</td><td>Maddeler, cevaplar, notlar, ölçümler, bulgular; envanter kayıtları (takılan / sökülen seri numaraları, kablo çeşidi ve metrajı, malzeme adedi)</td></tr>
+            <tr><td>İş kaydı</td><td>İlgili saha klasöründe gizli <code>.bakim</code> dosyası</td><td>Maddeler, cevaplar, notlar, ölçümler, bulgular; envanter kayıtları (takılan / sökülen seri numaraları, kablo çeşidi ve metrajı, malzeme adedi); kontrol işlerinde her maddenin değerlendirmesi (uygun / uygunsuz / bakılmadı) ile sizin yazdığınız kontrol eden ve kontrol edilen ekip adı</td></tr>
             <tr><td>Saha konumu</td><td>İlgili saha klasöründe gizli <code>.konum</code> dosyası</td><td>Yalnızca koordinat ve adres</td></tr>
             <tr><td>Raporlar (PDF, HTML, <code>rapor.json</code>, ZIP)</td><td>Paylaşım için telefonun geçici (önbellek) alanında</td><td>Ara dosyalar hemen silinir; önbelleği Android da gerektiğinde temizler</td></tr>
             <tr><td>Ayar yedeği</td><td>Kayıt klasöründe gizli <code>.ayaryedek</code> dosyası</td><td>Çekim listeleri, şablonlar, iş türleri; uygulama yeniden kurulunca geri yüklenebilsin diye</td></tr>
-            <tr><td>Ayarlar, klasör özeti</td><td>Uygulamanın telefon içi alanı</td><td>Uygulama kaldırılınca silinir</td></tr>
+            <tr><td>Ayarlar, klasör özeti</td><td>Uygulamanın telefon içi alanı</td><td>Bir sonraki kontrol raporunda hazır gelmesi için son yazdığınız kontrol eden adı da burada tutulur. Uygulama kaldırılınca silinir</td></tr>
             <tr><td>Galeri küçük resimleri</td><td>Uygulamanın önbelleği</td><td>Galeri hızlı açılsın diye tutulur; 80 MB'ı geçince kendiliğinden silinir, Ayarlar'dan da temizlenebilir</td></tr>
             <tr><td>Görevler, rozetler, çekim sayacı</td><td>Uygulamanın telefon içi alanı</td><td>İlerleme yalnızca telefondaki iş kayıtlarından hesaplanır; kimseyle karşılaştırılmaz, sıralama yoktur</td></tr>
             <tr><td>İş arşivi (istatistikler)</td><td>Uygulamanın telefon içi alanı</td><td>Her işin kısa özeti: tarih, saha adı, iş türü, fotoğraf ve bulgu sayıları. Klasörü silseniz de istatistikleriniz bozulmasın diye tutulur; fotoğraf, bulgu açıklaması, not ve konum içermez</td></tr>
@@ -217,7 +217,8 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
       <section id="tr-paylasim"><h2><span class="no">07</span>Paylaşım</h2>
         <p>Raporlar, fotoğraflar, konumlar, çekim listeleri ve yedekler yalnızca siz <b>Paylaş</b> dediğinizde, Android paylaşım ekranından seçtiğiniz uygulamaya (e-posta, mesajlaşma, Drive vb.) gönderilir. Paylaştığınız içerikte klasör/saha adı, konum, damga bilgileri ve cevaplarınız bulunur. Dosya başka bir uygulamaya geçtikten sonra o uygulamanın gizlilik koşulları geçerlidir.</p>
         <p>Fotoğrafların asıllarını paylaştığınızda (galeriden, ZIP ya da “PDF + fotoğraflar” ile) dosyanın içindeki konum bilgisi (EXIF) de birlikte gider. Konumun görünmesini istemediğiniz bir yere fotoğraf gönderirken bunu göz önünde bulundurun.</p>
-        <p>İş raporu ZIP'i PDF ve rapor sayfasının yanında aynı bilgilerin makinece okunur kopyasını (<code>rapor.json</code>: maddeler, cevaplar, bulgular, envanter kayıtları, fotoğraf adları, varsa ekip adı) da içerir; masaüstü programlarının raporu okuyabilmesi içindir ve yalnızca siz ZIP'i paylaştığınızda gider. Envanter seri numaraları ve kablo metrajları raporun Envanter bölümünde yer alır.</p>
+        <p>İş raporu ZIP'i PDF ve rapor sayfasının yanında aynı bilgilerin makinece okunur kopyasını (<code>rapor.json</code>: maddeler, cevaplar, bulgular, envanter kayıtları, fotoğraf adları, varsa ekip adı; kontrol raporunda kontrol eden ve kontrol edilen ekip adı) da içerir; masaüstü programlarının raporu okuyabilmesi içindir ve yalnızca siz ZIP'i paylaştığınızda gider. Envanter seri numaraları ve kablo metrajları raporun Envanter bölümünde yer alır.</p>
+        <p><b>Kontrol raporu.</b> Kontrol raporunu gönderirken kontrol eden kişinin adı (zorunlu) ve isterseniz kontrol edilen ekibin adı istenir. Bu adlar raporun PDF ve HTML sayfasında, <code>rapor.json</code>’da ve telefondaki iş kaydında yer alır; yalnızca siz raporu paylaştığınızda dışarı çıkar. Kişi adı içerdiği için kontrol raporunu yalnızca bu bilgileri görmesi gereken kişilere gönderin.</p>
         <p>Çekim listesi dosyası yalnızca liste yapısını (maddeler, sorular, ayarlar) içerir; fotoğraf ya da iş kaydı içermez.</p>
         <p>Bulgu dosyası (<code>.sambulgu</code>), açık bulguların başka bir telefonda düzeltilebilmesi için hazırlanır ve iş kaydının tamamını (saha bilgileri, cevaplar, notlar; girildiyse personel adı), saha konumunu ve bulguların küçültülmüş fotoğraflarını içerir. Gönderen adı yalnızca siz yazarsanız eklenir. Bu dosyayı yalnızca güvendiğiniz kişilere gönderin.</p>
         <p>BCO (bölge çözüm ortağı) raporu yalnızca siz gönderdiğinizde paylaşılır. Seçtiğiniz her iş için ayrı bir PDF hazırlanır; isterseniz ZIP içinde ya da fotoğrafların asıllarıyla birlikte gönderilir. Tespitlerin saha adı, iş türü, tarih, konum, not ve fotoğraflarını içerir; kişi adı (personel) yer almaz.</p>
@@ -261,7 +262,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
       </section>
 
       <section id="tr-degisiklik"><h2><span class="no">13</span>Değişiklikler</h2>
-        <p>Yeni özellikler eklendikçe bu politika güncellenebilir. Önemli değişikliklerde yürürlük tarihi yenilenir ve değişiklik uygulama içinde duyurulur. Geçerli sürümün yürürlük tarihi: <b>4 Aralık 2026</b>.</p>
+        <p>Yeni özellikler eklendikçe bu politika güncellenebilir. Önemli değişikliklerde yürürlük tarihi yenilenir ve değişiklik uygulama içinde duyurulur. Geçerli sürümün yürürlük tarihi: <b>20 Aralık 2026</b>.</p>
       </section>
 
       <section id="tr-iletisim"><h2><span class="no">14</span>İletişim</h2>
@@ -277,7 +278,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
     <span class="etiket">SAM Camera GPS</span>
     <h1>Privacy Policy</h1>
     <p class="giris">SAM Camera GPS is an Android app for taking location- and time-stamped photos, working through shot lists and preparing site reports for maintenance, fault and installation jobs. This page explains what information the app uses, why, and where it is kept.</p>
-    <div class="meta"><span>Effective date: <b>17 December 2026</b></span><span>App ID: <code>com.samcameragps.app</code></span><span>Version: 1.0.7</span></div>
+    <div class="meta"><span>Effective date: <b>20 December 2026</b></span><span>App ID: <code>com.samcameragps.app</code></span><span>Version: 1.0.9</span></div>
     <div class="vurgular">
       <div><b>No account</b><small>No sign-up, login or user profile.</small></div>
       <div><b>No servers</b><small>Your photos, locations and reports never reach us.</small></div>
@@ -312,7 +313,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
         <ul>
           <li>The app runs entirely on your phone. Photos, videos and reports are saved only to the folder you choose.</li>
           <li>The developer has no servers; no data is ever sent to the developer.</li>
-          <li>The internet is used only to look up the address shown on the stamp, and only coordinates are sent. Without internet the app still works and the stamp shows coordinates instead of an address.</li>
+          <li>The internet is used only to look up the address on the stamp (only coordinates are sent) and to download the base map of the optional site map. Without internet the app still works and the stamp shows coordinates instead of an address.</li>
           <li>There are no ads, no in-app purchases and no usage tracking.</li>
           <li>Tasks, badges and statistics are calculated only on the phone; they are never compared with anyone or sent anywhere.</li>
         </ul>
@@ -324,7 +325,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
           <thead><tr><th>Permission</th><th>Purpose</th><th>Where the data goes</th></tr></thead>
           <tbody>
             <tr><td>Camera</td><td>Taking photos and videos, scanning barcodes/QR codes</td><td><span class="cip cihaz">Stays on device</span></td></tr>
-            <tr><td>Location</td><td>Writing coordinates, address, altitude and heading on the stamp; saving a site location for a folder; showing nearby sites and the “Are you on site?” prompt</td><td><span class="cip cihaz">Stays on device</span> · for the address, only coordinates <span class="cip google">go to Google</span></td></tr>
+            <tr><td>Location</td><td>Writing coordinates, address, altitude and heading on the stamp; saving a site location for a folder; showing nearby sites, the “Are you on site?” prompt, nearby unfinished jobs and your position on the site map</td><td><span class="cip cihaz">Stays on device</span> · for the address, only coordinates <span class="cip google">go to Google</span></td></tr>
             <tr><td>Microphone</td><td>Recording sound with videos only (asked on the first video)</td><td><span class="cip cihaz">Stays on device</span></td></tr>
             <tr><td>Folder access</td><td>Writing photos, job records and reports to the save folder you choose</td><td><span class="cip cihaz">Stays on device</span></td></tr>
             <tr><td>Photo picker</td><td>Adding photos you pick from your gallery to an item (no permission needed; only the photos you pick are read)</td><td><span class="cip cihaz">Stays on device</span></td></tr>
@@ -347,11 +348,11 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
           <thead><tr><th>Data</th><th>Where</th><th>Note</th></tr></thead>
           <tbody>
             <tr><td>Photos and videos</td><td>Save folder (site folders; BCO photos in the job folder's <code>BCO</code> subfolder, inventory serial / cable photos in its <code>ENVANTER</code> subfolder)</td><td>Per your stamp and file-name settings. The capture location and time are also written into the photo file (EXIF)</td></tr>
-            <tr><td>Job record</td><td>Hidden <code>.bakim</code> file in the site folder</td><td>Items, answers, notes, measurements, findings; inventory records (installed / removed serial numbers, cable type and length, material quantities)</td></tr>
+            <tr><td>Job record</td><td>Hidden <code>.bakim</code> file in the site folder</td><td>Items, answers, notes, measurements, findings; inventory records (installed / removed serial numbers, cable type and length, material quantities); for inspection jobs, each item's assessment (compliant / non-compliant / not checked) and the inspector and inspected team names you type</td></tr>
             <tr><td>Site location</td><td>Hidden <code>.konum</code> file in the site folder</td><td>Coordinates and address only</td></tr>
             <tr><td>Reports (PDF, HTML, <code>rapor.json</code>, ZIP)</td><td>Phone's temporary (cache) storage for sharing</td><td>Intermediate files are deleted right away; Android also clears the cache when needed</td></tr>
             <tr><td>Settings backup</td><td>Hidden <code>.ayaryedek</code> file in the save folder</td><td>Shot lists, templates, job types; so they can be restored after reinstalling</td></tr>
-            <tr><td>Settings, folder index</td><td>App's private storage</td><td>Removed when the app is uninstalled</td></tr>
+            <tr><td>Settings, folder index</td><td>App's private storage</td><td>The last inspector name you typed is also kept here so it is ready for the next inspection report. Removed when the app is uninstalled</td></tr>
             <tr><td>Gallery thumbnails</td><td>App's cache</td><td>Kept so the gallery opens quickly; deleted automatically above 80 MB and can be cleared in Settings</td></tr>
             <tr><td>Tasks, badges, capture counter</td><td>App's private storage</td><td>Progress is calculated only from job records on the phone; never compared with anyone, no leaderboard</td></tr>
             <tr><td>Job archive (statistics)</td><td>App's private storage</td><td>A short summary of each job: date, site name, job type, photo and finding counts. Kept so your statistics stay intact even if you delete a folder; contains no photos, finding descriptions, notes or locations</td></tr>
@@ -385,7 +386,8 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
       <section id="en-sharing"><h2><span class="no">07</span>Sharing</h2>
         <p>Reports, photos, locations, shot lists and backups are sent only when you tap <b>Share</b>, to the app you choose in Android's share sheet (email, messaging, Drive, etc.). Shared content includes folder/site names, locations, stamp details and your answers. Once a file reaches another app, that app's privacy terms apply.</p>
         <p>When you share original photos (from the gallery, in a ZIP or with “PDF + photos”), the location information inside the file (EXIF) goes with them. Keep this in mind when sending photos somewhere you do not want the location to be visible.</p>
-        <p>The job report ZIP also contains a machine-readable copy of the same information next to the PDF and web report (<code>rapor.json</code>: items, answers, findings, inventory records, photo names and the team name if entered); it lets desktop programs read the report and is sent only when you share the ZIP. Inventory serial numbers and cable lengths appear in the report's Inventory section.</p>
+        <p>The job report ZIP also contains a machine-readable copy of the same information next to the PDF and web report (<code>rapor.json</code>: items, answers, findings, inventory records, photo names and the team name if entered; for inspection reports, the inspector and inspected team names); it lets desktop programs read the report and is sent only when you share the ZIP. Inventory serial numbers and cable lengths appear in the report's Inventory section.</p>
+        <p><b>Inspection report.</b> When sending an inspection report you are asked for the inspector's name (required) and, optionally, the inspected team's name. These names appear in the report PDF and web page, in <code>rapor.json</code> and in the job record on the phone; they leave the phone only when you share the report. Because it contains personal names, send inspection reports only to people who need to see this information.</p>
         <p>A shot list file contains only the list structure (items, questions, settings); it contains no photos or job records.</p>
         <p>A findings file (<code>.sambulgu</code>) is made so open findings can be fixed on another phone. It contains the whole job record (site details, answers, notes; the staff name if one was entered), the site location and reduced-size photos of the findings. A sender name is added only if you type one. Send it only to people you trust.</p>
         <p>A BCO (regional solution partner) report is shared only when you send it. A separate PDF is made for each job you select; you can also send it in a ZIP or together with the original photos. It contains the site name, job type, date, location, note and photos of the findings, but no personal (staff) names.</p>
@@ -429,7 +431,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
       </section>
 
       <section id="en-changes"><h2><span class="no">13</span>Changes</h2>
-        <p>This policy may be updated as features are added. For significant changes the effective date is renewed and the change is announced in the app. Current effective date: <b>4 December 2026</b>.</p>
+        <p>This policy may be updated as features are added. For significant changes the effective date is renewed and the change is announced in the app. Current effective date: <b>20 December 2026</b>.</p>
       </section>
 
       <section id="en-contact"><h2><span class="no">14</span>Contact</h2>
@@ -443,7 +445,7 @@ footer .rk{margin-left:auto;font-weight:800;color:var(--metin)}
 <footer>
   <div class="kap">
     <span>SAM Camera GPS · <span lang="tr">Gizlilik Politikası</span><span lang="en">Privacy Policy</span></span>
-    <span><span lang="tr">Son güncelleme: 28 Kasım 2026</span><span lang="en">Last updated: 28 November 2026</span></span>
+    <span><span lang="tr">Son güncelleme: 20 Aralık 2026</span><span lang="en">Last updated: 20 December 2026</span></span>
     <a href="https://rkckglu.github.io/SamCameraGps/"><span lang="tr">Tanıtım sayfası</span><span lang="en">Product page</span></a>
     <span class="rk">R.K.</span>
   </div>
